@@ -1,8 +1,10 @@
-Topic 02: Stateless vs Stateful Architecture
+# Stateless vs Stateful Architecture
+
 Difficulty: Medium–Hard
 Experience Level: 8–12 Years
 Suggested Time: 45–60 minutes
-Problem Statement
+
+## Problem Statement
 You are designing the backend architecture for a video streaming platform similar to Netflix.
 
 Initially, your Spring Boot application runs as a single instance and handles user authentication, video playback requests, watch progress, and user preferences.
