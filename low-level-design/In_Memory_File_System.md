@@ -1,10 +1,5 @@
 # Design an In-Memory File System
 
-## Primary Components
-- [ ] Difficulty: Medium–Hard
-- [ ] Suggested interview time: 45–60 minutes
-- [ ] Primary concepts: Tree, Trie, HashMap, TreeMap, OOP, Thread Safety
-
 ## Problem Statement
 Design and implement an in-memory file system that simulates the basic functionality of a hierarchical file system.
 

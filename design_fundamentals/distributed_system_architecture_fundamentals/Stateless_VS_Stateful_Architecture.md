@@ -1,11 +1,6 @@
 
 # Stateless vs Stateful Architecture
 
-**Difficulty:** Medium–Hard  
-**Experience Level:** 8–12 Years  
-**Suggested Time:** 60–90 minutes  
-**Technology Stack:** Java, Spring Boot, PostgreSQL, Redis, Load Balancer
-
 ---
 
 # 1. Understanding the Problem
