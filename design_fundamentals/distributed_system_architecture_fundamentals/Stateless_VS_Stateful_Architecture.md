@@ -1,5 +1,5 @@
 
-# Topic 02: Stateless vs Stateful Architecture
+# Stateless vs Stateful Architecture
 
 **Difficulty:** Medium–Hard  
 **Experience Level:** 8–12 Years  
