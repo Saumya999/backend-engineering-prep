@@ -1,9 +1,4 @@
-# HLD Topic: Scaling a Spring Boot E-commerce Backend — From 500 to 40,000 RPS
-
-**Level:** Senior Backend Engineer (8–12 Years Experience)  
-**Domain:** E-commerce / Distributed Systems  
-**Technology:** Java, Spring Boot, PostgreSQL, Redis, Kafka  
-**Primary Concepts:** Vertical Scaling, Horizontal Scaling, Load Balancing, Stateless Architecture, Database Scaling, Capacity Planning
+# Scaling a Spring Boot E-commerce Backend — From 500 to 40,000 RPS
 
 ---
 
