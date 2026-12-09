@@ -1,0 +1,149 @@
+## A. Core LLD Problems
+- [ ] Parking Lot System
+- [ ] Elevator System
+- [ ] Ride Sharing Application (Uber/Ola)
+- [ ] Chess Game
+- [ ] Snake and Ladder Game
+- [ ] Tic-Tac-Toe
+- [ ] LRU Cache
+- [ ] LFU Cache
+- [ ] Custom Immutable String Class
+- [ ] In-Memory File System
+- [ ] ATM Machine
+- [ ] Library Management System
+- [ ] Hotel Booking System
+- [ ] Movie Ticket Booking System
+- [ ] Restaurant Table Reservation System
+- [ ] Vending Machine
+- [ ] Splitwise Expense Sharing
+- [ ] Online Shopping Cart
+- [ ] Food Delivery Application
+- [ ] Car Rental System
+## B. Backend Infrastructure & Distributed Systems
+- [ ] Rate Limiter
+- [ ] Distributed Rate Limiter
+- [ ] Circuit Breaker
+- [ ] Retry Mechanism
+- [ ] Bulkhead Pattern
+- [ ] API Gateway
+- [ ] Load Balancer
+- [ ] Service Discovery
+- [ ] Distributed Lock Manager
+- [ ] Distributed Cache
+- [ ] In-Memory Cache with TTL
+- [ ] Cache Eviction Policies
+- [ ] Notification Service
+- [ ] Message Queue
+- [ ] Pub-Sub Messaging System
+- [ ] Event Scheduler
+- [ ] Job Scheduler
+- [ ] Task Execution Framework
+- [ ] Distributed ID Generator
+- [ ] Leader Election System
+## C. Java-Specific LLD Problems
+- [ ] Custom Thread Pool Executor
+- [ ] Producer-Consumer Implementation
+- [ ] Blocking Queue
+- [ ] Concurrent HashMap
+- [ ] Thread-Safe LRU Cache
+- [ ] Read-Write Lock
+- [ ] Semaphore Implementation
+- [ ] CompletableFuture-Based Task Executor
+- [ ] Object Pool
+- [ ] Connection Pool
+- [ ] Custom Annotation-Based Framework
+- [ ] Dependency Injection Container
+- [ ] Custom Serialization Framework
+- [ ] Logging Framework
+- [ ] In-Memory Database
+- [ ] Transaction Management System
+- [ ] Concurrent Task Scheduler
+- [ ] Deadlock-Free Resource Manager
+- [ ] Custom Future and Promise
+- [ ] Observer-Based Event Framework
+## D. Fintech & Payment Systems
+- [ ] Payment Gateway
+- [ ] Payment Processing System
+- [ ] Wallet Management System
+- [ ] Digital Banking Application
+- [ ] UPI Payment System
+- [ ] Money Transfer System
+- [ ] Double-Entry Ledger System
+- [ ] Account Balance Management
+- [ ] Transaction Reconciliation System
+- [ ] Refund Management System
+- [ ] Subscription Billing System
+- [ ] EMI Calculation and Payment System
+- [ ] Coupon and Discount Engine
+- [ ] Fraud Detection Rule Engine
+- [ ] Idempotent Transaction Processing
+- [ ] Payment Retry and Recovery System
+- [ ] Settlement Processing System
+- [ ] Multi-Currency Payment System
+## E. E-Commerce & Retail Systems
+- [ ] Inventory Management System
+- [ ] Inventory Reservation System
+- [ ] Order Management System
+- [ ] Shopping Cart with Concurrent Updates
+- [ ] Product Catalog
+- [ ] Pricing Engine
+- [ ] Promotion and Offer Engine
+- [ ] Flash Sale System
+- [ ] Stock Allocation System
+- [ ] Warehouse Management System
+- [ ] Return and Replacement Management
+- [ ] Shopping Checkout Workflow
+## F. Booking & Reservation Systems
+- [ ] Flight Booking System
+- [ ] Train Reservation System
+- [ ] Bus Ticket Booking System
+- [ ] Event Ticket Booking System
+- [ ] Appointment Scheduling System
+- [ ] Doctor Appointment Booking
+- [ ] Meeting Room Booking System
+- [ ] Calendar Application
+- [ ] Resource Reservation System
+- [ ] Seat Allocation System
+## G. Design Patterns & Extensible Frameworks
+- [ ] Rule Engine
+- [ ] Workflow Engine
+- [ ] State Machine Framework
+- [ ] Feature Flag System
+- [ ] Dynamic Configuration Management
+- [ ] Plugin-Based Architecture
+- [ ] Strategy-Based Pricing Engine
+- [ ] Dynamic Routing Engine
+- [ ] Template Engine
+- [ ] Expression Evaluation Engine
+- [ ] Command Execution Framework
+- [ ] Audit Logging Framework
+- [ ] Validation Framework
+- [ ] Policy-Based Authorization Engine
+- [ ] Multi-Tenant Configuration Framework 
+## H. Communication & Social Applications
+- [ ] WhatsApp-Like Chat Application
+- [ ] Group Chat System
+- [ ] Email Service
+- [ ] SMS Gateway
+- [ ] Push Notification Framework
+- [ ] News Feed System
+- [ ] Social Media Follow System
+- [ ] Comment and Reply System
+- [ ] Real-Time Presence Service
+- [ ] WebSocket Connection Manager
+## I. Advanced Senior-Level Problems
+- [ ] Distributed Workflow Orchestrator
+- [ ] Saga Transaction Coordinator
+- [ ] Event Sourcing Framework
+- [ ] CQRS-Based Application
+- [ ] Outbox Pattern Implementation
+- [ ] Idempotency Management Framework
+- [ ] Distributed Transaction Manager
+- [ ] Multi-Level Cache
+- [ ] Versioned Configuration Store
+- [ ] Distributed Job Processing System
+- [ ] Backpressure Management System
+- [ ] Dynamic Circuit Breaker
+- [ ] Consistent Hashing
+- [ ] Sharded Key-Value Store
+- [ ] Distributed Lock with Lease and Fencing Token
