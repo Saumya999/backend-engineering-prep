@@ -1,0 +1,224 @@
+## A. Core System Design Problems
+- [ ] Design URL Shortener (TinyURL / Bitly)
+- [ ] Design Pastebin
+- [ ] Design Parking Lot Management Platform
+- [ ] Design Library Management Platform
+- [ ] Design Movie Ticket Booking System
+- [ ] Design Flight Booking System
+- [ ] Design Hotel Booking System
+- [ ] Design Restaurant Reservation System
+- [ ] Design Food Delivery Platform (Swiggy / Zomato)
+- [ ] Design Ride Sharing Platform (Uber / Ola)
+- [ ] Design Cab Pricing and Matching System
+- [ ] Design Car Rental Platform
+- [ ] Design Event Ticket Booking Platform
+- [ ] Design Appointment Scheduling Platform
+- [ ] Design Calendar Application
+## B.Social Media & Communication Systems
+- [ ] Design WhatsApp
+- [ ] Design Slack
+- [ ] Design Telegram
+- [ ] Design Facebook
+- [ ] Design Instagram
+- [ ] Design Twitter / X
+- [ ] Design LinkedIn
+- [ ] Design Reddit
+- [ ] Design Discord
+- [ ] Design News Feed System
+- [ ] Design Comment and Reply System
+- [ ] Design Like and Reaction System
+- [ ] Design Follow / Unfollow System
+- [ ] Design Real-Time Chat Application
+- [ ] Design Video Calling Platform
+## C. Video, Audio & Content Streaming
+- [ ] Design YouTube
+- [ ] Design Netflix
+- [ ] Design Amazon Prime Video
+- [ ] Design Spotify
+- [ ] Design Audio Streaming Platform
+- [ ] Design Live Video Streaming Platform
+- [ ] Design Video Upload and Processing Platform
+- [ ] Design Video Transcoding Pipeline
+- [ ] Design Content Delivery Network (CDN)
+- [ ] Design Recommendation Engine
+- [ ] Design Podcast Streaming Platform
+- [ ] Design Digital Content Management Platform
+## D. Distributed Systems & Infrastructure
+- [ ] Design Distributed Cache
+- [ ] Design Distributed Rate Limiter
+- [ ] Design API Gateway
+- [ ] Design Load Balancer
+- [ ] Design Service Discovery
+- [ ] Design Distributed Lock Service
+- [ ] Design Distributed Configuration Management
+- [ ] Design Distributed ID Generator
+- [ ] Design Distributed Job Scheduler
+- [ ] Design Message Queue (Kafka-Like)
+- [ ] Design Pub-Sub Messaging Platform
+- [ ] Design Event Streaming Platform
+- [ ] Design Distributed Logging System
+- [ ] Design Distributed Monitoring and Alerting System
+- [ ] Design Metrics Collection Platform
+- [ ] Design Distributed Tracing Platform
+- [ ] Design Service Mesh
+- [ ] Design Distributed Search Engine
+## E. Database & Storage Systems
+- [ ] Design Key-Value Database
+- [ ] Design Distributed SQL Database
+- [ ] Design NoSQL Database
+- [ ] Design Time-Series Database
+- [ ] Design Document Database
+- [ ] Design Distributed File Storage (Google Drive)
+- [ ] Design Dropbox
+- [ ] Design Google Photos
+- [ ] Design Object Storage (S3-Like)
+- [ ] Design Backup and Recovery Platform
+- [ ] Design Database Replication System
+- [ ] Design Database Sharding Architecture
+- [ ] Design Database Migration Platform
+- [ ] Design Data Archival System
+- [ ] Design Search Autocomplete System
+## F. E-Commerce & Retail Systems
+- [ ] Design Amazon
+- [ ] Design Flipkart
+- [ ] Design E-Commerce Product Catalog
+- [ ] Design Shopping Cart
+- [ ] Design Order Management System
+- [ ] Design Inventory Management System
+- [ ] Design Inventory Reservation System
+- [ ] Design Pricing Engine
+- [ ] Design Coupon and Promotion Engine
+- [ ] Design Flash Sale Platform
+- [ ] Design Product Recommendation Platform
+- [ ] Design Warehouse Management System
+- [ ] Design Multi-Vendor Marketplace
+- [ ] Design Product Review and Rating System
+- [ ] Design Order Tracking Platform
+## G. Fintech, Banking & Payment Systems
+- [ ] Design Payment Gateway
+- [ ] Design Payment Processing Platform
+- [ ] Design Digital Wallet
+- [ ] Design UPI Payment System
+- [ ] Design Banking Application
+- [ ] Design Money Transfer Platform
+- [ ] Design Double-Entry Ledger System
+- [ ] Design Transaction Reconciliation Platform
+- [ ] Design Payment Settlement System
+- [ ] Design Refund Management Platform
+- [ ] Design Subscription Billing System
+- [ ] Design Multi-Currency Payment Platform
+- [ ] Design Fraud Detection Platform
+- [ ] Design Credit Card Transaction Processing System
+- [ ] Design Loan Management System
+- [ ] Design Stock Trading Platform
+- [ ] Design Cryptocurrency Exchange
+- [ ] Design Financial Portfolio Management Platform
+- [ ] Design Buy Now Pay Later (BNPL) Platform
+- [ ] Design Real-Time Transaction Risk Engine
+## H. Notification & Background Processing Systems
+- [ ] Design Notification Service
+- [ ] Design Email Delivery Platform
+- [ ] Design SMS Gateway
+- [ ] Design Push Notification Platform
+- [ ] Design Multi-Channel Notification System
+- [ ] Design Retry and Dead Letter Queue System
+- [ ] Design Background Job Processing Platform
+- [ ] Design Distributed Task Scheduler
+- [ ] Design Bulk Email Campaign Platform
+- [ ] Design Webhook Delivery Platform
+- [ ] Design Webhook Subscription Management
+- [ ] Design Event-Driven Workflow Engine
+- [ ] Design Delayed Message Processing System
+- [ ] Design Recurring Job Execution Platform
+## I. Search, Discovery & Recommendation
+- [ ] Design Google Search
+- [ ] Design E-Commerce Search Engine
+- [ ] Design Search Autocomplete
+- [ ] Design Location-Based Search
+- [ ] Design Nearby Places Discovery
+- [ ] Design Recommendation System
+- [ ] Design Personalized News Feed
+- [ ] Design Trending Topics Platform
+- [ ] Design Hashtag Search System
+- [ ] Design Job Search Platform
+- [ ] Design People Search Platform
+## J. Location-Based & Real-Time Systems
+- [ ] Design Real-Time Location Tracking
+- [ ] Design Uber Driver Tracking
+- [ ] Design Geospatial Indexing System
+- [ ] Design Geofencing Platform
+- [ ] Design Real-Time Traffic Monitoring
+- [ ] Design Delivery Partner Tracking
+- [ ] Design Fleet Management System
+- [ ] Design Location-Based Notification System
+- [ ] Design Real-Time Leaderboard
+- [ ] Design Multiplayer Gaming Backend
+## K. Enterprise & SaaS Platforms
+- [ ] Design Multi-Tenant SaaS Platform
+- [ ] Design Role-Based Access Control (RBAC) Platform
+- [ ] Design Authentication and Authorization Platform
+- [ ] Design Single Sign-On (SSO) Platform
+- [ ] Design Identity Management System
+- [ ] Design Feature Flag Platform
+- [ ] Design Dynamic Configuration Service
+- [ ] Design Audit Logging Platform
+- [ ] Design Workflow Automation Platform
+- [ ] Design Document Approval System
+- [ ] Design Enterprise Reporting Platform
+- [ ] Design API Management Platform
+- [ ] Design Tenant-Level Data Isolation
+- [ ] Design Enterprise Data Integration Platform
+- [ ] Design Low-Code Platform
+## L. Data Engineering & Analytics Systems
+- [ ] Design Real-Time Analytics Platform
+- [ ] Design Clickstream Processing Platform
+- [ ] Design Log Aggregation Platform
+- [ ] Design ETL Pipeline
+- [ ] Design Data Warehouse
+- [ ] Design Data Lake
+- [ ] Design Real-Time Fraud Analytics
+- [ ] Design Customer Data Platform (CDP)
+- [ ] Design Metrics Aggregation Platform
+- [ ] Design Batch Processing Framework
+- [ ] Design Stream Processing Framework
+- [ ] Design Data Pipeline Orchestration Platform
+- [ ] Design Real-Time Dashboard
+- [ ] Design Data Deduplication System
+- [ ] Design CDC-Based Data Synchronization
+## M. AI / ML / GenAI System Design
+- [ ] Design ChatGPT-Like Application
+- [ ] Design LLM API Gateway
+- [ ] Design RAG-Based Question Answering System
+- [ ] Design Vector Database
+- [ ] Design Embedding Generation Pipeline
+- [ ] Design AI Agent Execution Platform
+- [ ] Design Multi-Agent Orchestration Platform
+- [ ] Design LLM Conversation Memory
+- [ ] Design Model Serving Platform
+- [ ] Design ML Model Training Pipeline
+- [ ] Design Real-Time Recommendation Engine
+- [ ] Design AI-Based Fraud Detection
+- [ ] Design Semantic Search Platform
+- [ ] Design Prompt Management Platform
+- [ ] Design LLM Evaluation and Monitoring Platform
+## N. Advanced Distributed Systems – Senior/Staff Level
+- [ ] Design Globally Distributed Database
+- [ ] Design Multi-Region Active-Active Architecture
+- [ ] Design Distributed Transaction Processing
+- [ ] Design Saga-Based Transaction Management
+- [ ] Design Event Sourcing Architecture
+- [ ] Design CQRS-Based System
+- [ ] Design Exactly-Once Processing Platform
+- [ ] Design Idempotent Request Processing
+- [ ] Design Consistent Hashing-Based Storage
+- [ ] Design Distributed Consensus System
+- [ ] Design Leader Election Service
+- [ ] Design Fault-Tolerant Workflow Orchestrator
+- [ ] Design Multi-Region Disaster Recovery
+- [ ] Design High Availability Payment Platform
+- [ ] Design Globally Distributed Rate Limiter
+- [ ] Design Distributed Locking Service
+- [ ] Design Backpressure-Aware Event Processing
+- [ ] Design High-Throughput Transaction Processing Platform
+- [ ] Design Zero-Downtime Database Migration
+- [ ] Design Multi-Region Data Replication Platform
