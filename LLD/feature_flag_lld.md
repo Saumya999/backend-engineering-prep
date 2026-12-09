@@ -165,7 +165,6 @@ operational when the control plane is down.
 ## 5. High-Level Architecture
 
 ``` mermaid
-%%{init: {'theme':'base','themeVariables': {'primaryColor':'#DBEAFE','primaryTextColor':'#172554','primaryBorderColor':'#2563EB','lineColor':'#64748B','secondaryColor':'#DCFCE7','tertiaryColor':'#FCE7F3','fontFamily':'Arial'}}}%%
 flowchart TB
     Admin["Product / Engineering Admin"]:::actor
     App["Business Application"]:::app
@@ -187,15 +186,15 @@ flowchart TB
     Eval --> Cache
     Refresh --> API
     Refresh --> Cache
-    classDef actor fill:#FDE68A,stroke:#B45309,color:#78350F,stroke-width:2px;
-    classDef app fill:#DBEAFE,stroke:#2563EB,color:#172554,stroke-width:2px;
-    classDef sdk fill:#EDE9FE,stroke:#7C3AED,color:#4C1D95,stroke-width:2px;
-    classDef cache fill:#DCFCE7,stroke:#16A34A,color:#14532D,stroke-width:2px;
-    classDef core fill:#FCE7F3,stroke:#DB2777,color:#831843,stroke-width:2px;
-    classDef api fill:#CFFAFE,stroke:#0891B2,color:#164E63,stroke-width:2px;
-    classDef db fill:#E0E7FF,stroke:#4F46E5,color:#312E81,stroke-width:2px;
-    classDef audit fill:#FFEDD5,stroke:#EA580C,color:#7C2D12,stroke-width:2px;
-    classDef worker fill:#F3F4F6,stroke:#4B5563,color:#111827,stroke-width:2px;
+    classDef actor stroke-width:2px
+    classDef app stroke-width:2px
+    classDef sdk stroke-width:2px
+    classDef cache stroke-width:2px
+    classDef core stroke-width:2px
+    classDef api stroke-width:2px
+    classDef db stroke-width:2px
+    classDef audit stroke-width:2px
+    classDef worker stroke-width:2px
 ```
 
 ### Control plane vs data plane
@@ -246,7 +245,6 @@ AuditEvent          Who changed what, when, and from which revision.
 ### Domain relationship diagram
 
 ``` mermaid
-%%{init: {'theme':'base','themeVariables': {'primaryColor':'#DBEAFE','primaryTextColor':'#172554','primaryBorderColor':'#2563EB','lineColor':'#64748B','secondaryColor':'#DCFCE7','tertiaryColor':'#FCE7F3','fontFamily':'Arial'}}}%%
 classDiagram
     class FeatureFlag {
       +UUID id
@@ -323,7 +321,6 @@ decision and therefore returns `false`, even if the caller default is
 `true`.
 
 ``` mermaid
-%%{init: {'theme':'base','themeVariables': {'primaryColor':'#DBEAFE','primaryTextColor':'#172554','primaryBorderColor':'#2563EB','lineColor':'#64748B','secondaryColor':'#DCFCE7','tertiaryColor':'#FCE7F3','fontFamily':'Arial'}}}%%
 flowchart TD
     A["Evaluate flag"]:::start --> B{"Flag exists?"}:::decision
     B -- No --> D["Return caller default"]:::fallback
@@ -338,12 +335,12 @@ flowchart TD
     J --> K{"Bucket < percentage?"}:::decision
     K -- Yes --> L["Return true: rollout"]:::result
     K -- No --> M["Return false: default rule"]:::off
-    classDef start fill:#CFFAFE,stroke:#0891B2,color:#164E63,stroke-width:2px;
-    classDef decision fill:#FEF3C7,stroke:#D97706,color:#78350F,stroke-width:2px;
-    classDef fallback fill:#F3F4F6,stroke:#6B7280,color:#111827,stroke-width:2px;
-    classDef off fill:#FEE2E2,stroke:#DC2626,color:#7F1D1D,stroke-width:2px;
-    classDef core fill:#EDE9FE,stroke:#7C3AED,color:#4C1D95,stroke-width:2px;
-    classDef result fill:#DCFCE7,stroke:#16A34A,color:#14532D,stroke-width:2px;
+    classDef start stroke-width:2px
+    classDef decision stroke-width:2px
+    classDef fallback stroke-width:2px
+    classDef off stroke-width:2px
+    classDef core stroke-width:2px
+    classDef result stroke-width:2px
 ```
 
 ### Rule precedence
@@ -423,26 +420,17 @@ user exposure is required.
 ### Rollout flow
 
 ``` mermaid
-%%{init: 'theme': 'base',
-  'themeVariables': {
-    'primaryColor': '#1E3A8A',
-    'primaryTextColor': '#FFFFFF',
-    'primaryBorderColor': '#60A5FA',
-    'lineColor': '#94A3B8',
-    'secondaryColor': '#065F46',
-    'tertiaryColor': '#86198F',
-    'fontFamily': 'Arial'}}}%%
 flowchart LR
     A["flag + env + salt + subject"]:::input --> B["SHA-256"]:::hash
     B --> C["Unsigned bucket % 10000"]:::hash
     C --> D{"bucket < rollout × 100?"}:::decision
     D -- Yes --> E["Enabled"]:::yes
     D -- No --> F["Disabled"]:::no
-    classDef input fill:#DBEAFE,stroke:#2563EB,color:#172554,stroke-width:2px;
-    classDef hash fill:#EDE9FE,stroke:#7C3AED,color:#4C1D95,stroke-width:2px;
-    classDef decision fill:#FEF3C7,stroke:#D97706,color:#78350F,stroke-width:2px;
-    classDef yes fill:#DCFCE7,stroke:#16A34A,color:#14532D,stroke-width:2px;
-    classDef no fill:#FEE2E2,stroke:#DC2626,color:#7F1D1D,stroke-width:2px;
+    classDef input stroke-width:2px
+    classDef hash stroke-width:2px
+    classDef decision stroke-width:2px
+    classDef yes stroke-width:2px
+    classDef no stroke-width:2px
 ```
 
 **Cohort stability caveat:** Increasing rollout from 10% to 20%
@@ -541,15 +529,6 @@ database or HTTP implementations.
 ## 10. Detailed Class Diagram
 
 ``` mermaid
-%%{init: 'theme': 'base',
-  'themeVariables': {
-    'primaryColor': '#1E3A8A',
-    'primaryTextColor': '#FFFFFF',
-    'primaryBorderColor': '#60A5FA',
-    'lineColor': '#94A3B8',
-    'secondaryColor': '#065F46',
-    'tertiaryColor': '#86198F',
-    'fontFamily': 'Arial'}}%%
 classDiagram
     class FeatureFlagClient {
       +isEnabled(String, EvaluationContext, boolean) boolean
@@ -647,15 +626,6 @@ clear relationships and require transactional updates.
 ### ER diagram
 
 ``` mermaid
-%%{init: {'theme': 'base',
-  'themeVariables': {
-    'primaryColor': '#1E3A8A',
-    'primaryTextColor': '#FFFFFF',
-    'primaryBorderColor': '#60A5FA',
-    'lineColor': '#94A3B8',
-    'secondaryColor': '#065F46',
-    'tertiaryColor': '#86198F',
-    'fontFamily': 'Arial'}}}%%
 erDiagram
     FEATURE_FLAG ||--o{ FLAG_CONFIGURATION : has
     FLAG_CONFIGURATION ||--o{ TARGETING_RULE : contains
@@ -1975,7 +1945,6 @@ the current ETag and sends it when updating.
 ### 14.1 Evaluation request
 
 ``` mermaid
-%%{init: {'theme':'base','themeVariables': {'primaryColor':'#DBEAFE','primaryTextColor':'#172554','primaryBorderColor':'#2563EB','lineColor':'#64748B','secondaryColor':'#DCFCE7','tertiaryColor':'#FCE7F3','fontFamily':'Arial'}}}%%
 sequenceDiagram
     autonumber
     participant App as Business Service
@@ -2006,7 +1975,6 @@ what makes evaluation fast and resilient.
 ### 14.2 Configuration update and propagation
 
 ``` mermaid
-%%{init: {'theme':'base','themeVariables': {'primaryColor':'#DBEAFE','primaryTextColor':'#172554','primaryBorderColor':'#2563EB','lineColor':'#64748B','secondaryColor':'#DCFCE7','tertiaryColor':'#FCE7F3','fontFamily':'Arial'}}}%%
 sequenceDiagram
     autonumber
     participant Admin
@@ -2036,7 +2004,6 @@ a push notification that tells SDKs to fetch the latest snapshot.
 ### 14.3 Rollback
 
 ``` mermaid
-%%{init: {'theme':'base','themeVariables': {'primaryColor':'#DBEAFE','primaryTextColor':'#172554','primaryBorderColor':'#2563EB','lineColor':'#64748B','secondaryColor':'#DCFCE7','tertiaryColor':'#FCE7F3','fontFamily':'Arial'}}}%%
 sequenceDiagram
     participant Admin
     participant API

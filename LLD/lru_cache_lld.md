@@ -46,11 +46,11 @@ This diagram illustrates how the `CacheClient` interacts with the thread-safe `L
 
 ```mermaid
 flowchart LR
-    classDef client fill:#3b82f6,stroke:#1d4ed8,stroke-width:2px,color:#ffffff,font-weight:bold;
-    classDef cache fill:#10b981,stroke:#047857,stroke-width:2px,color:#ffffff,font-weight:bold;
-    classDef map fill:#f59e0b,stroke:#b45309,stroke-width:2px,color:#ffffff,font-weight:bold;
-    classDef dll fill:#8b5cf6,stroke:#5b21b6,stroke-width:2px,color:#ffffff,font-weight:bold;
-    classDef listener fill:#ec4899,stroke:#be185d,stroke-width:2px,color:#ffffff,font-weight:bold;
+    classDef client stroke-width:2px, font-weight:bold
+    classDef cache stroke-width:2px, font-weight:bold
+    classDef map stroke-width:2px, font-weight:bold
+    classDef dll stroke-width:2px, font-weight:bold
+    classDef listener stroke-width:2px, font-weight:bold
 
     Client["Client Application"]:::client
     Cache["LRUCache<K, V>\n(Thread-Safe Facade)"]:::cache
@@ -139,13 +139,13 @@ classDiagram
     LRUEvictionPolicy *-- DoublyLinkedList : manages
     DoublyLinkedList *-- Node : contains
 
-    style Cache fill:#dbeafe,stroke:#2563eb,stroke-width:2px,color:#1e3a8a
-    style EvictionPolicy fill:#dbeafe,stroke:#2563eb,stroke-width:2px,color:#1e3a8a
-    style EvictionListener fill:#fce7f3,stroke:#db2777,stroke-width:2px,color:#831843
-    style LRUCache fill:#d1fae5,stroke:#059669,stroke-width:2px,color:#064e3b
-    style LRUEvictionPolicy fill:#fef3c7,stroke:#d97706,stroke-width:2px,color:#78350f
-    style DoublyLinkedList fill:#ede9fe,stroke:#7c3aed,stroke-width:2px,color:#4c1d95
-    style Node fill:#f3f4f6,stroke:#4b5563,stroke-width:2px,color:#1f2937
+    style Cache stroke-width:2px
+    style EvictionPolicy stroke-width:2px
+    style EvictionListener stroke-width:2px
+    style LRUCache stroke-width:2px
+    style LRUEvictionPolicy stroke-width:2px
+    style DoublyLinkedList stroke-width:2px
+    style Node stroke-width:2px
 ```
 
 ---

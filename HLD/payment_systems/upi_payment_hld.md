@@ -4,19 +4,9 @@
 
 ---
 
-## Visual Design Palette for Mermaid Diagrams
+## Theme-Adaptive Mermaid Diagrams
 
-All Mermaid diagrams in this specification use a curated, high-contrast, color-accessible palette designed for clear visual hierarchy:
-
-| Role / Layer | Fill Color | Border / Stroke | Text Color | Usage |
-| :--- | :--- | :--- | :--- | :--- |
-| **Client / Edge / Gateway** | `#E0F2FE` (Sky Tint) | `#0284C7` (Deep Azure) | `#0F172A` (Slate Ink) | Mobile clients, API Gateways, WAF, Rate Limiters |
-| **Orchestration & Core Services** | `#EEF2FF` (Indigo Tint) | `#4F46E5` (Royal Indigo) | `#1E1B4B` (Deep Indigo) | Payment Orchestrator, Idempotency, Ledger/State |
-| **Async / Queues / Streaming** | `#FEF3C7` (Amber Tint) | `#D97706` (Warm Amber) | `#451A03` (Dark Espresso) | Kafka, DLQs, Reconciliation & Webhook Workers |
-| **Databases & Caching** | `#DCFCE7` (Emerald Tint) | `#059669` (Emerald Green) | `#064E3B` (Forest Dark) | Sharded SQL/NewSQL Ledger, Redis Cluster, KV Stores |
-| **External / Bank / NPCI** | `#FCE7F3` (Rose Tint) | `#DB2777` (Magenta Rose) | `#500724` (Berry Dark) | NPCI Switch, Remitter CBS, Beneficiary CBS |
-| **Failure / Circuit Breaker / Alert** | `#FEE2E2` (Coral Tint) | `#DC2626` (Crimson Red) | `#450A0A` (Dark Crimson) | Degraded paths, Fallbacks, Circuit Open states |
-
+The diagrams leave colors to the active Mermaid renderer so node fills, labels, and connectors follow the viewer’s light or dark theme. Color-coded meanings are expressed in labels and diagram structure rather than fixed hex colors.
 ---
 
 ## Table of Contents
@@ -45,12 +35,12 @@ Key architectural responsibilities:
 
 ```mermaid
 flowchart TB
-    classDef client fill:#E0F2FE,stroke:#0284C7,stroke-width:2px,color:#0F172A
-    classDef orch fill:#EEF2FF,stroke:#4F46E5,stroke-width:2px,color:#1E1B4B
-    classDef queue fill:#FEF3C7,stroke:#D97706,stroke-width:2px,color:#451A03
-    classDef db fill:#DCFCE7,stroke:#059669,stroke-width:2px,color:#064E3B
-    classDef ext fill:#FCE7F3,stroke:#DB2777,stroke-width:2px,color:#500724
-    classDef alert fill:#FEE2E2,stroke:#DC2626,stroke-width:2px,color:#450A0A
+    classDef client stroke-width:2px
+    classDef orch stroke-width:2px
+    classDef queue stroke-width:2px
+    classDef db stroke-width:2px
+    classDef ext stroke-width:2px
+    classDef alert stroke-width:2px
 
     subgraph EDGE["Client & Edge Layer"]
         APP["UPI Mobile App<br/>(Device Binding, QR, Intent)"]:::client
@@ -194,12 +184,12 @@ Let's estimate storage for the **PSP's Transaction & Audit Record** (assuming a 
 
 ```mermaid
 flowchart LR
-    classDef client fill:#E0F2FE,stroke:#0284C7,stroke-width:2px,color:#0F172A
-    classDef orch fill:#EEF2FF,stroke:#4F46E5,stroke-width:2px,color:#1E1B4B
-    classDef db fill:#DCFCE7,stroke:#059669,stroke-width:2px,color:#064E3B
-    classDef queue fill:#FEF3C7,stroke:#D97706,stroke-width:2px,color:#451A03
-    classDef alert fill:#FEE2E2,stroke:#DC2626,stroke-width:2px,color:#450A0A
-    classDef ext fill:#FCE7F3,stroke:#DB2777,stroke-width:2px,color:#500724
+    classDef client stroke-width:2px
+    classDef orch stroke-width:2px
+    classDef db stroke-width:2px
+    classDef queue stroke-width:2px
+    classDef alert stroke-width:2px
+    classDef ext stroke-width:2px
 
     REQ["Incoming Request<br/>(User / Device / Merchant)"]:::client
     EDGE_RL["Edge Rate Limiter<br/>(Token Bucket / Sliding Window)"]:::orch
@@ -255,9 +245,9 @@ A single database rarely excels at every workload in a high-TPS payment system. 
 
 ```mermaid
 flowchart TB
-    classDef orch fill:#EEF2FF,stroke:#4F46E5,stroke-width:2px,color:#1E1B4B
-    classDef db fill:#DCFCE7,stroke:#059669,stroke-width:2px,color:#064E3B
-    classDef queue fill:#FEF3C7,stroke:#D97706,stroke-width:2px,color:#451A03
+    classDef orch stroke-width:2px
+    classDef db stroke-width:2px
+    classDef queue stroke-width:2px
 
     ORCH["Payment Orchestrator"]:::orch
     REDIS[("Redis Cluster<br/>(Idempotency, Rate Limits,<br/>Hot VPA Cache)")]:::db
@@ -343,10 +333,10 @@ In real-world UPI operations, failures rarely happen in isolation—they often s
 ```mermaid
 stateDiagram-v2
     direction LR
-    classDef init fill:#E0F2FE,stroke:#0284C7,stroke-width:2px,color:#0F172A
-    classDef pend fill:#FEF3C7,stroke:#D97706,stroke-width:2px,color:#451A03
-    classDef ok fill:#DCFCE7,stroke:#059669,stroke-width:2px,color:#064E3B
-    classDef fail fill:#FEE2E2,stroke:#DC2626,stroke-width:2px,color:#450A0A
+    classDef init stroke-width:2px
+    classDef pend stroke-width:2px
+    classDef ok stroke-width:2px
+    classDef fail stroke-width:2px
 
     [*] --> INITIATED: Validate & Persist Idempotency
     INITIATED --> PENDING: Dispatched to NPCI / Bank Rail

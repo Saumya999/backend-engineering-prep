@@ -59,7 +59,6 @@ An extensible, production-ready, and thread-safe Low-Level Design (LLD) for the 
 ### 4.1 Class Diagram (Colorful Mermaid UML)
 
 ```mermaid
-%%{init: {'theme': 'base', 'themeVariables': { 'primaryColor': '#e3f2fd', 'primaryTextColor': '#0d47a1', 'primaryBorderColor': '#1976d2', 'lineColor': '#37474f', 'secondaryColor': '#fff3e0', 'tertiaryColor': '#e8f5e9'}}}%%
 classDiagram
     class Game {
         -String gameId
@@ -163,22 +162,21 @@ classDiagram
     DiceStrategy <|.. StandardDice : implements
     WinningStrategy <|.. FirstWinnerStrategy : implements
 
-    style Game fill:#bbdefb,stroke:#1565c0,stroke-width:2px
-    style GameBuilder fill:#e1bee7,stroke:#6a1b9a,stroke-width:2px
-    style Board fill:#c8e6c9,stroke:#2e7d32,stroke-width:2px
-    style BoardEntity fill:#ffe0b2,stroke:#ef6c00,stroke-width:2px
-    style Snake fill:#ffcdd2,stroke:#c62828,stroke-width:2px
-    style Ladder fill:#dcedc8,stroke:#558b2f,stroke-width:2px
-    style Player fill:#b2ebf2,stroke:#00838f,stroke-width:2px
-    style DiceStrategy fill:#fff9c4,stroke:#f9a825,stroke-width:2px
-    style WinningStrategy fill:#fff9c4,stroke:#f9a825,stroke-width:2px
-    style GameObserver fill:#f8bbd0,stroke:#ad1457,stroke-width:2px
+    style Game stroke-width:2px
+    style GameBuilder stroke-width:2px
+    style Board stroke-width:2px
+    style BoardEntity stroke-width:2px
+    style Snake stroke-width:2px
+    style Ladder stroke-width:2px
+    style Player stroke-width:2px
+    style DiceStrategy stroke-width:2px
+    style WinningStrategy stroke-width:2px
+    style GameObserver stroke-width:2px
 ```
 
 ### 4.2 Sequence Diagram (Turn Execution Flow)
 
 ```mermaid
-%%{init: {'theme': 'base', 'themeVariables': { 'actorBkg': '#e3f2fd', 'actorBorder': '#1565c0', 'signalColor': '#37474f', 'activationBkgColor': '#fff3e0'}}}%%
 sequenceDiagram
     autonumber
     actor Engine as GameController
@@ -227,7 +225,6 @@ sequenceDiagram
 For a production multiplayer system (e.g., persistent state, match history, leaderboards), here is the relational schema design:
 
 ```mermaid
-%%{init: {'theme': 'base', 'themeVariables': { 'primaryColor': '#e8eaf6', 'primaryBorderColor': '#3f51b5', 'lineColor': '#455a64'}}}%%
 erDiagram
     USERS ||--o{ GAME_PLAYERS : participates_in
     GAMES ||--|{ GAME_PLAYERS : has

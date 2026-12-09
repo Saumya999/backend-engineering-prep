@@ -69,7 +69,6 @@
 ## 4. Architecture & Class Diagram
 
 ```mermaid
-%%{init: {'theme': 'base', 'themeVariables': { 'primaryColor': '#e0f2fe', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#0284c7', 'lineColor': '#475569', 'secondaryColor': '#fef3c7', 'tertiaryColor': '#dcfce7'}}}%%
 classDiagram
     class User {
         <<abstract>>
@@ -176,7 +175,6 @@ classDiagram
 ## 5. Ride Lifecycle State Machine
 
 ```mermaid
-%%{init: {'theme': 'base', 'themeVariables': { 'primaryColor': '#f3e8ff', 'primaryTextColor': '#1e1b4b', 'primaryBorderColor': '#7e22ce', 'lineColor': '#6b21a8'}}}%%
 stateDiagram-v2
     [*] --> REQUESTED : Rider requests ride
 
@@ -202,7 +200,6 @@ stateDiagram-v2
 For persistence in a production relational database (e.g., PostgreSQL with PostGIS), here is the Entity-Relationship Diagram:
 
 ```mermaid
-%%{init: {'theme': 'base', 'themeVariables': { 'primaryColor': '#ecfdf5', 'primaryTextColor': '#064e3b', 'primaryBorderColor': '#059669', 'lineColor': '#047857'}}}%%
 erDiagram
     USERS ||--o| DRIVERS : "is a"
     USERS ||--o| RIDERS : "is a"

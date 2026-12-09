@@ -32,12 +32,12 @@ To keep every diagram crisp, legible, and visually engaging, we use a high-contr
 
 ```mermaid
 flowchart LR
-    classDef edge fill:#0F4C81,stroke:#092C4C,stroke-width:2px,color:#FFFFFF
-    classDef core fill:#0E7C66,stroke:#064E3B,stroke-width:2px,color:#FFFFFF
-    classDef queue fill:#D97706,stroke:#78350F,stroke-width:2px,color:#FFFFFF
-    classDef db fill:#4338CA,stroke:#1E1B4B,stroke-width:2px,color:#FFFFFF
-    classDef ext fill:#BE123C,stroke:#4C0519,stroke-width:2px,color:#FFFFFF
-    classDef infra fill:#0284C7,stroke:#0C4A6E,stroke-width:2px,color:#FFFFFF
+    classDef edge stroke-width:2px
+    classDef core stroke-width:2px
+    classDef queue stroke-width:2px
+    classDef db stroke-width:2px
+    classDef ext stroke-width:2px
+    classDef infra stroke-width:2px
 
     Merchant["Merchant Checkout / Backend"]:::edge --> WAF["WAF & DDoS Shield"]:::edge
     WAF --> APIGW["API Gateway\n(Auth, Rate Limit, Idempotency)"]:::edge
@@ -65,11 +65,11 @@ flowchart LR
 ```mermaid
 stateDiagram-v2
     direction LR
-    classDef init fill:#0284C7,stroke:#0C4A6E,stroke-width:2px,color:#FFFFFF
-    classDef active fill:#0F4C81,stroke:#092C4C,stroke-width:2px,color:#FFFFFF
-    classDef success fill:#0E7C66,stroke:#064E3B,stroke-width:2px,color:#FFFFFF
-    classDef warn fill:#D97706,stroke:#78350F,stroke-width:2px,color:#FFFFFF
-    classDef fail fill:#BE123C,stroke:#4C0519,stroke-width:2px,color:#FFFFFF
+    classDef init stroke-width:2px
+    classDef active stroke-width:2px
+    classDef success stroke-width:2px
+    classDef warn stroke-width:2px
+    classDef fail stroke-width:2px
 
     [*] --> CREATED : Create Payment Intent
     CREATED --> AUTHENTICATING : 3DS / OTP Challenge
@@ -218,11 +218,11 @@ xychart-beta
 
 ```mermaid
 flowchart TB
-    classDef edge fill:#0F4C81,stroke:#092C4C,stroke-width:2px,color:#FFFFFF
-    classDef limit fill:#0284C7,stroke:#0C4A6E,stroke-width:2px,color:#FFFFFF
-    classDef core fill:#0E7C66,stroke:#064E3B,stroke-width:2px,color:#FFFFFF
-    classDef drop fill:#BE123C,stroke:#4C0519,stroke-width:2px,color:#FFFFFF
-    classDef warn fill:#D97706,stroke:#78350F,stroke-width:2px,color:#FFFFFF
+    classDef edge stroke-width:2px
+    classDef limit stroke-width:2px
+    classDef core stroke-width:2px
+    classDef drop stroke-width:2px
+    classDef warn stroke-width:2px
 
     Req["Incoming Merchant / Client Request"]:::edge --> EdgeLimit["Edge Rate Limiter\n(IP / Burst / DDoS Protection)"]:::limit
     EdgeLimit -->|Exceeded| R429Edge["HTTP 429\nRetry-After Header"]:::drop
@@ -342,10 +342,10 @@ erDiagram
 
 ```mermaid
 flowchart TB
-    classDef edge fill:#0F4C81,stroke:#092C4C,stroke-width:2px,color:#FFFFFF
-    classDef regA fill:#0E7C66,stroke:#064E3B,stroke-width:2px,color:#FFFFFF
-    classDef regB fill:#4338CA,stroke:#1E1B4B,stroke-width:2px,color:#FFFFFF
-    classDef async fill:#D97706,stroke:#78350F,stroke-width:2px,color:#FFFFFF
+    classDef edge stroke-width:2px
+    classDef regA stroke-width:2px
+    classDef regB stroke-width:2px
+    classDef async stroke-width:2px
 
     Clients["Global Merchants & Customers"]:::edge --> GeoDNS["GeoDNS / Anycast Edge"]:::edge
 
@@ -403,11 +403,11 @@ In a payment gateway, partial failures are normal: an acquirer times out, a bank
 
 ```mermaid
 flowchart LR
-    classDef svc fill:#0F4C81,stroke:#092C4C,stroke-width:2px,color:#FFFFFF
-    classDef cb fill:#D97706,stroke:#78350F,stroke-width:2px,color:#FFFFFF
-    classDef ok fill:#0E7C66,stroke:#064E3B,stroke-width:2px,color:#FFFFFF
-    classDef bad fill:#BE123C,stroke:#4C0519,stroke-width:2px,color:#FFFFFF
-    classDef dlq fill:#4338CA,stroke:#1E1B4B,stroke-width:2px,color:#FFFFFF
+    classDef svc stroke-width:2px
+    classDef cb stroke-width:2px
+    classDef ok stroke-width:2px
+    classDef bad stroke-width:2px
+    classDef dlq stroke-width:2px
 
     Caller["Payment Orchestrator"]:::svc --> CB["Circuit Breaker\n(Closed -> Open -> Half-Open)"]:::cb
     CB -->|"Closed / Trial"| Acq1["Acquirer Primary"]:::ok

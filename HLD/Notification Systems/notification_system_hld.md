@@ -13,14 +13,13 @@ A scalable, resilient, multi-channel notification platform (Push, Email, SMS, In
 ### High-Level Architecture Diagram
 
 ```mermaid
-%%{init: {'theme': 'base', 'themeVariables': { 'primaryColor': '#1e293b', 'primaryTextColor': '#f8fafc', 'primaryBorderColor': '#38bdf8', 'lineColor': '#94a3b8', 'secondaryColor': '#0f172a', 'tertiaryColor': '#1e1b4b'}}}%%
 flowchart TD
-    classDef client fill:#3b82f6,stroke:#1d4ed8,stroke-width:2px,color:#fff,font-weight:bold
-    classDef gateway fill:#8b5cf6,stroke:#6d28d9,stroke-width:2px,color:#fff,font-weight:bold
-    classDef service fill:#10b981,stroke:#047857,stroke-width:2px,color:#fff,font-weight:bold
-    classDef queue fill:#f59e0b,stroke:#b45309,stroke-width:2px,color:#fff,font-weight:bold
-    classDef db fill:#ec4899,stroke:#be185d,stroke-width:2px,color:#fff,font-weight:bold
-    classDef external fill:#64748b,stroke:#334155,stroke-width:2px,color:#fff,font-weight:bold
+    classDef client stroke-width:2px, font-weight:bold
+    classDef gateway stroke-width:2px, font-weight:bold
+    classDef service stroke-width:2px, font-weight:bold
+    classDef queue stroke-width:2px, font-weight:bold
+    classDef db stroke-width:2px, font-weight:bold
+    classDef external stroke-width:2px, font-weight:bold
 
     Producers["Upstream Services<br/>(Order, Auth, Marketing)"]:::client
     APIGW["API Gateway & Rate Limiter<br/>(Auth, Quota, Validation)"]:::gateway
@@ -144,7 +143,6 @@ flowchart TD
 ### Multi-Layered Rate Limiting & Throttling Architecture
 
 ```mermaid
-%%{init: {'theme': 'base', 'themeVariables': { 'primaryColor': '#1e293b', 'primaryTextColor': '#f8fafc', 'primaryBorderColor': '#f43f5e', 'lineColor': '#94a3b8'}}}%%
 sequenceDiagram
     autonumber
     participant Client as Upstream Service
@@ -194,7 +192,6 @@ sequenceDiagram
 ### Polyglot Persistence Strategy
 
 ```mermaid
-%%{init: {'theme': 'base', 'themeVariables': { 'primaryColor': '#0f172a', 'primaryTextColor': '#f8fafc', 'primaryBorderColor': '#14b8a6', 'lineColor': '#94a3b8'}}}%%
 erDiagram
     USER_PREFERENCES ||--o{ DEVICE_TOKENS : owns
     NOTIFICATION_TEMPLATES ||--o{ NOTIFICATION_LOGS : generates
@@ -262,12 +259,11 @@ erDiagram
 ### Horizontal Scaling Blueprint
 
 ```mermaid
-%%{init: {'theme': 'base', 'themeVariables': { 'primaryColor': '#1e293b', 'primaryTextColor': '#f8fafc', 'primaryBorderColor': '#a855f7', 'lineColor': '#94a3b8'}}}%%
 flowchart LR
-    classDef lb fill:#6366f1,stroke:#4338ca,stroke-width:2px,color:#fff
-    classDef k8s fill:#0ea5e9,stroke:#0369a1,stroke-width:2px,color:#fff
-    classDef kafka fill:#f59e0b,stroke:#b45309,stroke-width:2px,color:#fff
-    classDef scale fill:#10b981,stroke:#047857,stroke-width:2px,color:#fff
+    classDef lb stroke-width:2px
+    classDef k8s stroke-width:2px
+    classDef kafka stroke-width:2px
+    classDef scale stroke-width:2px
 
     DNS["Geo-DNS / Anycast"] --> ALB["Layer 7 Load Balancers"]:::lb
     
@@ -316,12 +312,11 @@ flowchart LR
 ### Failure Handling & Retry Pipeline
 
 ```mermaid
-%%{init: {'theme': 'base', 'themeVariables': { 'primaryColor': '#1e293b', 'primaryTextColor': '#f8fafc', 'primaryBorderColor': '#eab308', 'lineColor': '#94a3b8'}}}%%
 flowchart TD
-    classDef worker fill:#10b981,stroke:#047857,stroke-width:2px,color:#fff
-    classDef retry fill:#f59e0b,stroke:#b45309,stroke-width:2px,color:#fff
-    classDef dlq fill:#ef4444,stroke:#b91c1c,stroke-width:2px,color:#fff
-    classDef vendor fill:#6366f1,stroke:#4338ca,stroke-width:2px,color:#fff
+    classDef worker stroke-width:2px
+    classDef retry stroke-width:2px
+    classDef dlq stroke-width:2px
+    classDef vendor stroke-width:2px
 
     MainTopic["Main Channel Topic"] --> Worker["Channel Worker"]:::worker
     Worker --> CB{"Circuit Breaker<br/>(Vendor Health)"}

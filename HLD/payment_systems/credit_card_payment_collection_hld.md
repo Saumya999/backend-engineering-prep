@@ -18,27 +18,6 @@ A robust **Credit Card Payment Collection System Using Mandates** must solve sev
 ### End-to-End Architecture Diagram (White Theme, Light Shaded Components)
 
 ```mermaid
-%%{init: {
-  'theme': 'base',
-  'themeVariables': {
-    'background': '#FFFFFF',
-    'mainBkg': '#F8FAFC',
-    'primaryColor': '#E0F2FE',
-    'primaryTextColor': '#0F172A',
-    'primaryBorderColor': '#0284C7',
-    'secondaryColor': '#DCFCE7',
-    'secondaryTextColor': '#0F172A',
-    'secondaryBorderColor': '#16A34A',
-    'tertiaryColor': '#FEF3C7',
-    'tertiaryTextColor': '#0F172A',
-    'tertiaryBorderColor': '#D97706',
-    'lineColor': '#475569',
-    'textColor': '#0F172A',
-    'clusterBkg': '#F8FAFC',
-    'clusterBorder': '#94A3B8',
-    'edgeLabelBackground': '#FFFFFF'
-  }
-}}%%
 flowchart TB
     subgraph ClientLayer["Client & Merchant Layer"]
         Merchant["Merchant / Customer App"]
@@ -102,25 +81,6 @@ flowchart TB
 ### Mandate Lifecycle & Collection State Flow
 
 ```mermaid
-%%{init: {
-  'theme': 'base',
-  'themeVariables': {
-    'background': '#FFFFFF',
-    'mainBkg': '#F8FAFC',
-    'primaryColor': '#EDE9FE',
-    'primaryTextColor': '#0F172A',
-    'primaryBorderColor': '#7C3AED',
-    'secondaryColor': '#FCE7F3',
-    'secondaryTextColor': '#0F172A',
-    'secondaryBorderColor': '#DB2777',
-    'tertiaryColor': '#E0F2FE',
-    'tertiaryTextColor': '#0F172A',
-    'tertiaryBorderColor': '#0284C7',
-    'lineColor': '#475569',
-    'textColor': '#0F172A',
-    'edgeLabelBackground': '#FFFFFF'
-  }
-}}%%
 stateDiagram-v2
     [*] --> PendingVerification : Create Mandate Request
     PendingVerification --> Active : Auth / 3DS / Token Verified
@@ -254,25 +214,6 @@ We apply rate limiting at **three distinct layers**:
 ### Throttling & Rate Limiting Flow
 
 ```mermaid
-%%{init: {
-  'theme': 'base',
-  'themeVariables': {
-    'background': '#FFFFFF',
-    'mainBkg': '#F8FAFC',
-    'primaryColor': '#FEF3C7',
-    'primaryTextColor': '#0F172A',
-    'primaryBorderColor': '#D97706',
-    'secondaryColor': '#E0F2FE',
-    'secondaryTextColor': '#0F172A',
-    'secondaryBorderColor': '#0284C7',
-    'tertiaryColor': '#DCFCE7',
-    'tertiaryTextColor': '#0F172A',
-    'tertiaryBorderColor': '#16A34A',
-    'lineColor': '#475569',
-    'textColor': '#0F172A',
-    'edgeLabelBackground': '#FFFFFF'
-  }
-}}%%
 flowchart LR
     Req["Incoming Request /<br/>Queued Charge"] --> IngressRL{"Ingress Rate Limit<br/>(Merchant / IP)"}
     IngressRL -- "Exceeded (429)" --> Reject["Return 429 +<br/>Retry-After"]

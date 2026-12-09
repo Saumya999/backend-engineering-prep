@@ -28,7 +28,6 @@ Design and implement an interview-grade, production-ready, **immutable character
 ### 2.1 High-Level Component Architecture
 
 ```mermaid
-%%{init: {'theme': 'base', 'themeVariables': { 'primaryColor': '#1e293b', 'primaryTextColor': '#f8fafc', 'primaryBorderColor': '#38bdf8', 'lineColor': '#94a3b8', 'secondaryColor': '#0f172a', 'tertiaryColor': '#334155'}}}%%
 flowchart TB
     subgraph ClientLayer["Client / Application Layer"]
         C1["Client Code"]
@@ -58,10 +57,10 @@ flowchart TB
     POOL -.->|"Returns canonical instance"| IT
     IT -->|"Safe O(1) cached hash"| C2
 
-    style ClientLayer fill:#0f172a,stroke:#38bdf8,stroke-width:2px,color:#f8fafc
-    style CreationLayer fill:#1e1b4b,stroke:#818cf8,stroke-width:2px,color:#f8fafc
-    style CoreImmutable fill:#064e3b,stroke:#34d399,stroke-width:2px,color:#f8fafc
-    style FlyweightPool fill:#4c1d95,stroke:#c084fc,stroke-width:2px,color:#f8fafc
+    style ClientLayer stroke-width:2px
+    style CreationLayer stroke-width:2px
+    style CoreImmutable stroke-width:2px
+    style FlyweightPool stroke-width:2px
 ```
 
 ---
@@ -69,7 +68,6 @@ flowchart TB
 ### 2.2 Detailed Class Diagram
 
 ```mermaid
-%%{init: {'theme': 'base', 'themeVariables': { 'primaryColor': '#1e293b', 'primaryTextColor': '#f8fafc', 'primaryBorderColor': '#f472b6', 'lineColor': '#cbd5e1', 'secondaryColor': '#0f172a', 'tertiaryColor': '#1e293b'}}}%%
 classDiagram
     direction TB
 
@@ -161,7 +159,6 @@ classDiagram
 ### 2.3 Sequence Diagram: `intern()` & Memory Deduplication Flow
 
 ```mermaid
-%%{init: {'theme': 'base', 'themeVariables': { 'primaryColor': '#0f172a', 'primaryTextColor': '#f8fafc', 'primaryBorderColor': '#fbbf24', 'lineColor': '#94a3b8', 'actorBkg': '#1e293b', 'actorBorder': '#38bdf8', 'actorTextColor': '#f8fafc'}}}%%
 sequenceDiagram
     autonumber
     actor Client
@@ -193,7 +190,6 @@ sequenceDiagram
 Even though `ImmutableText` is an in-memory data structure, modeling its internal memory layout and `InternPool` index as an Entity-Relationship Diagram (ERD) clarifies ownership, cardinality, and key-value references:
 
 ```mermaid
-%%{init: {'theme': 'base', 'themeVariables': { 'primaryColor': '#1e293b', 'primaryTextColor': '#f8fafc', 'primaryBorderColor': '#10b981', 'lineColor': '#94a3b8'}}}%%
 erDiagram
     IMMUTABLE_TEXT_INSTANCE {
         long object_header_id PK "JVM Mark/Klass Word"

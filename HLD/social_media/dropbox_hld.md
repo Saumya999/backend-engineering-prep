@@ -11,13 +11,12 @@ Designing a cloud file storage and synchronization service like **Dropbox** requ
 ### High-Level Architecture Diagram
 
 ```mermaid
-%%{init: {'theme': 'base', 'themeVariables': { 'background': '#ffffff', 'primaryColor': '#e3f2fd', 'primaryTextColor': '#0d47a1', 'primaryBorderColor': '#64b5f6', 'lineColor': '#455a64', 'secondaryColor': '#f3e5f5', 'tertiaryColor': '#e8f5e9'}}}%%
 flowchart TD
-    classDef client fill:#e1f5fe,stroke:#0288d1,stroke-width:2px,color:#01579b
-    classDef edge fill:#f3e5f5,stroke:#7b1fa2,stroke-width:2px,color:#4a148c
-    classDef service fill:#e8f5e9,stroke:#388e3c,stroke-width:2px,color:#1b5e20
-    classDef storage fill:#fff3e0,stroke:#f57c00,stroke-width:2px,color:#e65100
-    classDef queue fill:#fce4ec,stroke:#c2185b,stroke-width:2px,color:#880e4f
+    classDef client stroke-width:2px
+    classDef edge stroke-width:2px
+    classDef service stroke-width:2px
+    classDef storage stroke-width:2px
+    classDef queue stroke-width:2px
 
     subgraph ClientTier [Client Tier]
         Client[Desktop / Mobile Client]:::client
@@ -137,7 +136,6 @@ Managing traffic spikes and ensuring fair resource allocation across millions of
 ### Traffic & Request Flow Diagram
 
 ```mermaid
-%%{init: {'theme': 'base', 'themeVariables': { 'background': '#ffffff', 'primaryColor': '#e8f5e9', 'primaryTextColor': '#1b5e20', 'primaryBorderColor': '#81c784', 'lineColor': '#546e7a'}}}%%
 sequenceDiagram
     autonumber
     participant Client as Client App
@@ -200,7 +198,6 @@ Dropbox separates storage into **two distinct persistence paradigms**: structure
 ### Database Architecture Overview
 
 ```mermaid
-%%{init: {'theme': 'base', 'themeVariables': { 'background': '#ffffff', 'primaryColor': '#fff3e0', 'primaryTextColor': '#e65100', 'primaryBorderColor': '#ffb74d', 'lineColor': '#455a64'}}}%%
 erDiagram
     USERS ||--o{ NAMESPACES : owns
     NAMESPACES ||--o{ FILE_METADATA : contains
@@ -272,11 +269,10 @@ To scale from millions to hundreds of millions of users, every tier of the Dropb
 ### Horizontal Scaling Architecture
 
 ```mermaid
-%%{init: {'theme': 'base', 'themeVariables': { 'background': '#ffffff', 'primaryColor': '#f3e5f5', 'primaryTextColor': '#4a148c', 'primaryBorderColor': '#ba68c8', 'lineColor': '#455a64'}}}%%
 flowchart LR
-    classDef tier fill:#f3e5f5,stroke:#8e24aa,stroke-width:2px,color:#4a148c
-    classDef db fill:#e0f2f1,stroke:#00897b,stroke-width:2px,color:#004d40
-    classDef cache fill:#fffde7,stroke:#fbc02d,stroke-width:2px,color:#f57f17
+    classDef tier stroke-width:2px
+    classDef db stroke-width:2px
+    classDef cache stroke-width:2px
 
     Clients[Millions of Clients] --> GeoDNS[GeoDNS / Anycast]
     GeoDNS --> EdgePOP[Global Edge PoPs / TCP Termination]
@@ -327,11 +323,10 @@ In a distributed sync engine, network partitions, client crashes, and concurrent
 ### Resiliency & Disaster Recovery Flow
 
 ```mermaid
-%%{init: {'theme': 'base', 'themeVariables': { 'background': '#ffffff', 'primaryColor': '#ffebee', 'primaryTextColor': '#b71c1c', 'primaryBorderColor': '#e57373', 'lineColor': '#455a64'}}}%%
 flowchart TD
-    classDef normal fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px,color:#1b5e20
-    classDef fault fill:#ffebee,stroke:#c62828,stroke-width:2px,color:#b71c1c
-    classDef recover fill:#e3f2fd,stroke:#1565c0,stroke-width:2px,color:#0d47a1
+    classDef normal stroke-width:2px
+    classDef fault stroke-width:2px
+    classDef recover stroke-width:2px
 
     WriteReq[Client Commit Request]:::normal --> PrimaryDB[(Primary Metadata DB)]:::normal
     PrimaryDB -->|Sync Replication| SemiSyncReplica[(In-Region Standby Replica)]:::normal

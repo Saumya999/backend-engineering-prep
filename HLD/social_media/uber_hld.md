@@ -10,7 +10,6 @@ Uber is a real-time, location-based ride-hailing platform that connects riders w
 ### High-Level Architecture Diagram
 
 ```mermaid
-%%{init: {'theme': 'base', 'themeVariables': { 'background': '#ffffff', 'primaryColor': '#ffffff', 'primaryTextColor': '#FFFFFF', 'primaryBorderColor': '#90caf9', 'lineColor': '#546e7a', 'secondaryColor': '#f3e5f5', 'tertiaryColor': '#e8f5e9'}}}%%
 flowchart TB
     subgraph Clients ["Client Layer"]
         RiderApp["Rider Mobile App"]
@@ -69,11 +68,6 @@ flowchart TB
     PricingSvc <--> AnalyticsDB
     PaymentSvc --> UserDB
 
-    style Clients fill:#f8f9fa,stroke:#cfd8dc,color:#263238
-    style Edge fill:#e3f2fd,stroke:#90caf9,color:#0d47a1
-    style CoreServices fill:#e8f5e9,stroke:#a5d6a7,color:#1b5e20
-    style Streaming fill:#fff3e0,stroke:#ffcc80,color:#e65100
-    style Storage fill:#f3e5f5,stroke:#ce93d8,color:#4a148c
 ```
 
 ### Architectural Choices & Trade-offs
@@ -165,7 +159,6 @@ flowchart TB
 ### Rate Limiting & Throttling Architecture
 
 ```mermaid
-%%{init: {'theme': 'base', 'themeVariables': { 'background': '#ffffff', 'primaryColor': '#e0f7fa', 'primaryTextColor': '#006064', 'primaryBorderColor': '#80deea', 'lineColor': '#455a64', 'secondaryColor': '#fff8e1'}}}%%
 sequenceDiagram
     autonumber
     participant Client as Mobile App (Rider/Driver)
@@ -217,7 +210,6 @@ No single database handles Uber's workload. A **polyglot persistence** strategy 
 ### Database Selection Matrix
 
 ```mermaid
-%%{init: {'theme': 'base', 'themeVariables': { 'background': '#ffffff', 'primaryColor': '#e8eaf6', 'primaryTextColor': '#1a237e', 'primaryBorderColor': '#9fa8da', 'lineColor': '#5c6bc0'}}}%%
 flowchart LR
     subgraph Workloads ["Data Access Patterns"]
         W1["Ephemeral Geo-State<br/>(500K+ writes/sec)"]
@@ -238,8 +230,6 @@ flowchart LR
     W3 --> DB3
     W4 --> DB4
 
-    style Workloads fill:#f3e5f5,stroke:#ce93d8,color:#4a148c
-    style Databases fill:#e0f2f1,stroke:#80cbc4,color:#004d40
 ```
 
 ### Detailed Justification
@@ -272,7 +262,6 @@ flowchart LR
 Uber's traffic is inherently **geographically isolated**—a rider in Bengaluru will never match with a driver in San Francisco. Therefore, sharding by `city_id` or `region_id` is the most natural scaling dimension.
 
 ```mermaid
-%%{init: {'theme': 'base', 'themeVariables': { 'background': '#ffffff', 'primaryColor': '#e8f5e9', 'primaryTextColor': '#1b5e20', 'primaryBorderColor': '#81c784', 'lineColor': '#388e3c', 'secondaryColor': '#fffde7'}}}%%
 flowchart TB
     Router["Geo-Routing Layer (City / H3 Prefix)"]
 
@@ -301,11 +290,6 @@ flowchart TB
 
     BLR_App --> BLR_Ring --> BLR_Redis
 
-    style RegionAPAC fill:#e3f2fd,stroke:#90caf9,color:#0d47a1
-    style RegionUS fill:#f3e5f5,stroke:#ce93d8,color:#4a148c
-    style ShardBLR fill:#e8f5e9,stroke:#a5d6a7,color:#1b5e20
-    style ShardDEL fill:#e8f5e9,stroke:#a5d6a7,color:#1b5e20
-    style ShardNYC fill:#fff3e0,stroke:#ffcc80,color:#e65100
 ```
 
 ### Key Scaling Mechanisms
@@ -342,7 +326,6 @@ flowchart TB
 Uber cannot afford downtime; a 10-minute outage costs millions in lost bookings and erodes user trust.
 
 ```mermaid
-%%{init: {'theme': 'base', 'themeVariables': { 'background': '#ffffff', 'primaryColor': '#ffebee', 'primaryTextColor': '#b71c1c', 'primaryBorderColor': '#ef9a9a', 'lineColor': '#c62828', 'secondaryColor': '#e8f5e9'}}}%%
 flowchart TD
     DNS["GeoDNS / Global Traffic Manager"]
 
@@ -366,9 +349,6 @@ flowchart TD
     App2 --> DB2
     DB1 <==>|Async Cross-Region Replication| DB2
 
-    style DC1 fill:#ffebee,stroke:#ef9a9a,color:#b71c1c
-    style DC2 fill:#e8f5e9,stroke:#a5d6a7,color:#1b5e20
-    style DNS fill:#fff3e0,stroke:#ffcc80,color:#e65100
 ```
 
 ### Resiliency Patterns
