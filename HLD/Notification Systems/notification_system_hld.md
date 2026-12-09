@@ -193,44 +193,44 @@ sequenceDiagram
 
 ```mermaid
 erDiagram
-    USER_PREFERENCES ||--o{ DEVICE_TOKENS : owns
-    NOTIFICATION_TEMPLATES ||--o{ NOTIFICATION_LOGS : generates
+   USER_PREFERENCES ||--o{ DEVICE_TOKENS : owns
+   NOTIFICATION_TEMPLATES ||--o{ NOTIFICATION_LOGS : generates
 
-    USER_PREFERENCES {
-        uuid user_id PK
-        boolean push_enabled
-        boolean email_enabled
-        boolean sms_enabled
-        jsonb category_opt_outs
-        string quiet_hours_tz
-    }
+   USER_PREFERENCES {
+      uuid user_id PK
+      boolean push_enabled
+      boolean email_enabled
+      boolean sms_enabled
+      jsonb category_opt_outs
+      string quiet_hours_tz
+   }
 
-    DEVICE_TOKENS {
-        uuid token_id PK
-        uuid user_id FK
-        string platform "iOS | Android | Web"
-        string push_token
-        timestamp last_active
-    }
+   DEVICE_TOKENS {
+      uuid token_id PK
+      uuid user_id FK
+      string platform "iOS or Android or Web"
+      string push_token
+      timestamp last_active
+   }
 
-    NOTIFICATION_TEMPLATES {
-        string template_id PK
-        string locale
-        string channel
-        text subject_template
-        text body_template
-        int version
-    }
+   NOTIFICATION_TEMPLATES {
+      string template_id PK
+      string locale
+      string channel
+      text subject_template
+      text body_template
+      int version
+   }
 
-    NOTIFICATION_LOGS {
-        uuid user_id PK
-        timeuuid notification_id CK
-        string idempotency_key
-        string channel
-        string status "QUEUED | SENT | DELIVERED | FAILED"
-        string vendor_msg_id
-        timestamp created_at
-    }
+   NOTIFICATION_LOGS {
+      uuid user_id PK
+      timeuuid notification_id "composite key part"
+      string idempotency_key
+      string channel
+      string status "QUEUED or SENT or DELIVERED or FAILED"
+      string vendor_msg_id
+      timestamp created_at
+   }
 ```
 
 ### Why Each Database Was Selected
