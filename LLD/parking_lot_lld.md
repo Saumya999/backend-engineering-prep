@@ -135,7 +135,6 @@ The design separates the following responsibilities:
 ### 4.1 Class relationship diagram
 
 ```mermaid
-%%{init: {"theme":"base","themeVariables":{"primaryColor":"#DBEAFE","primaryTextColor":"#172554","primaryBorderColor":"#2563EB","lineColor":"#64748B","secondaryColor":"#DCFCE7","tertiaryColor":"#FCE7F3","fontFamily":"Arial"}}}%%
 classDiagram
     direction TB
 
@@ -239,7 +238,6 @@ Do not use patterns merely to increase class count. Each pattern below solves a 
 **Solution:** Define `SpotAllocationStrategy` and provide interchangeable implementations.
 
 ```mermaid
-%%{init: {"theme":"base","themeVariables":{"primaryColor":"#DBEAFE","primaryTextColor":"#172554","primaryBorderColor":"#2563EB","lineColor":"#64748B","secondaryColor":"#DCFCE7","tertiaryColor":"#FCE7F3"}}}%%
 classDiagram
     class SpotAllocationStrategy {
       <<interface>>
@@ -268,7 +266,6 @@ classDiagram
 **Solution:** `PricingStrategy` calculates a fee; `ExitService` does not contain pricing branches.
 
 ```mermaid
-%%{init: {"theme":"base","themeVariables":{"primaryColor":"#DCFCE7","primaryTextColor":"#14532D","primaryBorderColor":"#16A34A","lineColor":"#64748B","secondaryColor":"#DBEAFE","tertiaryColor":"#FCE7F3"}}}%%
 classDiagram
     class PricingStrategy {
       <<interface>>
@@ -756,7 +753,6 @@ public interface PaymentRepository {
 ### 9.1 Sequence diagram
 
 ```mermaid
-%%{init: {"theme":"base","themeVariables":{"primaryColor":"#DBEAFE","primaryTextColor":"#172554","primaryBorderColor":"#2563EB","lineColor":"#64748B","actorBkg":"#DCFCE7","actorBorder":"#16A34A","actorTextColor":"#14532D","signalColor":"#7C3AED","signalTextColor":"#312E81","noteBkgColor":"#FCE7F3","noteTextColor":"#831843"}}}%%
 sequenceDiagram
     autonumber
     actor Driver
@@ -886,7 +882,6 @@ public class ParkingService {
 ### 10.1 Exit sequence diagram
 
 ```mermaid
-%%{init: {"theme":"base","themeVariables":{"primaryColor":"#DCFCE7","primaryTextColor":"#14532D","primaryBorderColor":"#16A34A","lineColor":"#64748B","actorBkg":"#DBEAFE","actorBorder":"#2563EB","actorTextColor":"#172554","signalColor":"#7C3AED","signalTextColor":"#312E81","noteBkgColor":"#FCE7F3","noteTextColor":"#831843"}}}%%
 sequenceDiagram
     autonumber
     actor Driver
@@ -1015,7 +1010,6 @@ public class ExitService {
 Use normalized tables for core entities and preserve payment attempts independently.
 
 ```mermaid
-%%{init: {"theme":"base","themeVariables":{"primaryColor":"#DBEAFE","primaryTextColor":"#172554","primaryBorderColor":"#2563EB","lineColor":"#64748B","secondaryColor":"#DCFCE7","tertiaryColor":"#FCE7F3","fontFamily":"Arial"}}}%%
 erDiagram
     PARKING_LOT {
         varchar id PK
@@ -1201,7 +1195,6 @@ This is one of the most important parts of the interview.
 Two gates may read the same spot as available at nearly the same time:
 
 ```mermaid
-%%{init: {"theme":"base","themeVariables":{"primaryColor":"#FCE7F3","primaryTextColor":"#831843","primaryBorderColor":"#DB2777","lineColor":"#64748B","actorBkg":"#DBEAFE","actorBorder":"#2563EB","actorTextColor":"#172554","signalColor":"#7C3AED"}}}%%
 sequenceDiagram
     participant A as Entry Gate A
     participant B as Entry Gate B
@@ -1258,7 +1251,6 @@ External payment cannot participate in a normal database transaction. Use a dura
 ### 13.5 State machine
 
 ```mermaid
-%%{init: {"theme":"base","themeVariables":{"primaryColor":"#DBEAFE","primaryTextColor":"#172554","primaryBorderColor":"#2563EB","lineColor":"#64748B","secondaryColor":"#DCFCE7","tertiaryColor":"#FCE7F3"}}}%%
 stateDiagram-v2
     [*] --> ACTIVE: Entry committed
     ACTIVE --> PAYMENT_PENDING: Checkout started

@@ -11,7 +11,6 @@
 ### 1.2 High-Level Architecture Diagram
 
 ```mermaid
-%%{init: {'theme': 'base', 'themeVariables': { 'background': '#FFFFFF', 'primaryColor': '#E3F2FD', 'primaryTextColor': '#0D47A1', 'primaryBorderColor': '#64B5F6', 'lineColor': '#455A64', 'secondaryColor': '#E8F5E9', 'tertiaryColor': '#FFF3E0'}}}%%
 flowchart TD
     subgraph Client_Layer["Client Devices (Desktop, Mobile, Web)"]
         C1["Client App (Watcher + Chunker + Local SQLite)"]
@@ -51,21 +50,10 @@ flowchart TD
     MQ -->|"Consume & Fan-out"| NotifSvc
     CDN -.->|"Cache Miss Fetch"| BlobStore
 
-    style Client_Layer fill:#F3E5F5,stroke:#BA68C8,stroke-width:2px,color:#4A148C
-    style Edge_Layer fill:#E0F7FA,stroke:#4DD0E1,stroke-width:2px,color:#006064
-    style Core_Services fill:#E8F5E9,stroke:#81C784,stroke-width:2px,color:#1B5E20
-    style Storage_Infra fill:#FFF8E1,stroke:#FFD54F,stroke-width:2px,color:#E65100
-    style C1 fill:#FFFFFF,stroke:#AB47BC,color:#4A148C
-    style LB fill:#FFFFFF,stroke:#26C6DA,color:#006064
-    style CDN fill:#FFFFFF,stroke:#26C6DA,color:#006064
-    style BlockSvc fill:#FFFFFF,stroke:#66BB6A,color:#1B5E20
-    style MetaSvc fill:#FFFFFF,stroke:#66BB6A,color:#1B5E20
-    style NotifSvc fill:#FFFFFF,stroke:#66BB6A,color:#1B5E20
-    style ShareSvc fill:#FFFFFF,stroke:#66BB6A,color:#1B5E20
-    style BlobStore fill:#FFFFFF,stroke:#FFB300,color:#E65100
-    style MetaDB fill:#FFFFFF,stroke:#FFB300,color:#E65100
-    style Cache fill:#FFFFFF,stroke:#FFB300,color:#E65100
-    style MQ fill:#FFFFFF,stroke:#FFB300,color:#E65100
+    style Client_Layer stroke-width:2px
+    style Edge_Layer stroke-width:2px
+    style Core_Services stroke-width:2px
+    style Storage_Infra stroke-width:2px
 ```
 
 ### 1.3 Key Architectural Decisions & Trade-offs
@@ -160,7 +148,6 @@ Because Google Drive splits operations into **Control Plane (Metadata)** and **D
 ### 3.2 Request Flow: Rate Limiting, Throttling & Traffic Shaping
 
 ```mermaid
-%%{init: {'theme': 'base', 'themeVariables': { 'background': '#FFFFFF', 'primaryColor': '#E8EAF6', 'primaryTextColor': '#1A237E', 'primaryBorderColor': '#7986CB', 'lineColor': '#37474F'}}}%%
 sequenceDiagram
     autonumber
     actor Client as Desktop/Mobile Client
@@ -219,7 +206,6 @@ sequenceDiagram
 No single database can handle petabytes of binary data, billions of hierarchical folder trees, and sub-millisecond session states. Google Drive uses a **Polyglot Persistence** architecture:
 
 ```mermaid
-%%{init: {'theme': 'base', 'themeVariables': { 'background': '#FFFFFF', 'primaryColor': '#E0F2F1', 'primaryTextColor': '#004D40', 'primaryBorderColor': '#4DB6AC', 'lineColor': '#455A64'}}}%%
 flowchart LR
     subgraph App["Application Layer"]
         MS["Metadata & Sharing Services"]
@@ -240,15 +226,8 @@ flowchart LR
     BS -->|"Read/Write Chunks"| GCS
     SS -->|"Pub/Sub & Cursors"| Redis
 
-    style App fill:#EDE7F6,stroke:#9575CD,stroke-width:2px,color:#311B92
-    style DBs fill:#FFF3E0,stroke:#FFB74D,stroke-width:2px,color:#E65100
-    style MS fill:#FFFFFF,stroke:#7E57C2,color:#311B92
-    style BS fill:#FFFFFF,stroke:#7E57C2,color:#311B92
-    style SS fill:#FFFFFF,stroke:#7E57C2,color:#311B92
-    style Spanner fill:#E8F5E9,stroke:#66BB6A,color:#1B5E20
-    style GCS fill:#E3F2FD,stroke:#42A5F5,color:#0D47A1
-    style Redis fill:#FFEBEE,stroke:#EF5350,color:#B71C1C
-    style Elastic fill:#FFFDE7,stroke:#FBC02D,color:#F57F17
+    style App stroke-width:2px
+    style DBs stroke-width:2px
 ```
 
 ### 4.2 Why Distributed SQL (Spanner/Vitess) over NoSQL (DynamoDB/Cassandra) for Metadata?
@@ -319,7 +298,6 @@ CREATE TABLE item_permissions (
 ### 5.1 Multi-Dimensional Scaling Blueprint
 
 ```mermaid
-%%{init: {'theme': 'base', 'themeVariables': { 'background': '#FFFFFF', 'primaryColor': '#E3F2FD', 'primaryTextColor': '#0D47A1', 'primaryBorderColor': '#64B5F6', 'lineColor': '#37474F'}}}%%
 flowchart TD
     Users["1 Billion Global Users"] --> GeoDNS["GeoDNS & Anycast BGP Routing"]
 
@@ -352,19 +330,8 @@ flowchart TD
     Shard1 <-->|"Async Cross-Region DR Replication"| Shard3
     Obj_US <-->|"Cross-Region Backup"| Obj_EU
 
-    style Region_US fill:#E8F5E9,stroke:#81C784,stroke-width:2px,color:#1B5E20
-    style Region_EU fill:#FFF3E0,stroke:#FFB74D,stroke-width:2px,color:#E65100
-    style Users fill:#F3E5F5,stroke:#BA68C8,color:#4A148C
-    style GeoDNS fill:#E0F7FA,stroke:#4DD0E1,color:#006064
-    style LB_US fill:#FFFFFF,stroke:#66BB6A,color:#1B5E20
-    style App_US fill:#FFFFFF,stroke:#66BB6A,color:#1B5E20
-    style Shard1 fill:#FFFFFF,stroke:#66BB6A,color:#1B5E20
-    style Shard2 fill:#FFFFFF,stroke:#66BB6A,color:#1B5E20
-    style Obj_US fill:#FFFFFF,stroke:#66BB6A,color:#1B5E20
-    style LB_EU fill:#FFFFFF,stroke:#FFB74D,color:#E65100
-    style App_EU fill:#FFFFFF,stroke:#FFB74D,color:#E65100
-    style Shard3 fill:#FFFFFF,stroke:#FFB74D,color:#E65100
-    style Obj_EU fill:#FFFFFF,stroke:#FFB74D,color:#E65100
+    style Region_US stroke-width:2px
+    style Region_EU stroke-width:2px
 ```
 
 ### 5.2 Key Scaling Pillars
@@ -408,7 +375,6 @@ flowchart TD
 ### 6.2 Resiliency Flow: Circuit Breaking, Graceful Degradation & Self-Healing
 
 ```mermaid
-%%{init: {'theme': 'base', 'themeVariables': { 'background': '#FFFFFF', 'primaryColor': '#FFEBEE', 'primaryTextColor': '#B71C1C', 'primaryBorderColor': '#E57373', 'lineColor': '#37474F'}}}%%
 flowchart TD
     Req["Incoming File Upload & Sync"] --> Gateway["API Gateway + Load Shedder"]
     
@@ -422,15 +388,6 @@ flowchart TD
     Kafka --> ThumbSvc["Thumbnail & OCR Worker"]
     ThumbSvc -.->|"Overloaded / High CPU"| Shed["Load Shedding:<br/>Pause P2 Workers & Buffer in Kafka"]
 
-    style Req fill:#E3F2FD,stroke:#64B5F6,color:#0D47A1
-    style Gateway fill:#E8F5E9,stroke:#81C784,color:#1B5E20
-    style CoreUpload fill:#E8F5E9,stroke:#66BB6A,color:#1B5E20
-    style PrimaryDB fill:#FFF3E0,stroke:#FFB74D,color:#E65100
-    style CB fill:#FFEBEE,stroke:#EF5350,color:#B71C1C
-    style ReplicaDB fill:#E8F5E9,stroke:#66BB6A,color:#1B5E20
-    style Kafka fill:#F3E5F5,stroke:#BA68C8,color:#4A148C
-    style ThumbSvc fill:#FFFDE7,stroke:#FBC02D,color:#F57F17
-    style Shed fill:#FFEBEE,stroke:#E57373,color:#B71C1C
 ```
 
 ### 6.3 Achieving 11 Nines ($99.999999999\%$) Data Durability

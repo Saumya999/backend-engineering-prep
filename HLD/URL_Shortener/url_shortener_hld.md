@@ -26,7 +26,6 @@ A comprehensive, interview-ready architectural blueprint covering system design 
 ### 1.2 High-Level Architecture Diagram
 
 ```mermaid
-%%{init: {'theme': 'base', 'themeVariables': { 'primaryColor': '#FF0000', 'primaryTextColor': '#ffffff', 'primaryBorderColor': '#3730A3', 'lineColor': '#64748B', 'secondaryColor': '#10B981', 'tertiaryColor': '#F59E0B'}}}%%
 flowchart TB
     Client([🌐 Client / Browser / Mobile])
     CDN[⚡ Cloudflare / Fastly Edge CDN]
@@ -68,16 +67,6 @@ flowchart TB
     ReadSvc -.->|5. Async Click Event| Kafka
     Kafka --> Analytics
 
-    style Client fill:#0EA5E9,stroke:#0284C7,color:#fff
-    style CDN fill:#8B5CF6,stroke:#6D28D9,color:#fff
-    style LB fill:#F59E0B,stroke:#D97706,color:#fff
-    style WriteSvc fill:#10B981,stroke:#059669,color:#fff
-    style KGS fill:#EC4899,stroke:#DB2777,color:#fff
-    style ReadSvc fill:#3B82F6,stroke:#2563EB,color:#fff
-    style Cache fill:#EF4444,stroke:#DC2626,color:#fff
-    style PrimaryDB fill:#1E293B,stroke:#0F172A,color:#fff
-    style Kafka fill:#F97316,stroke:#EA580C,color:#fff
-    style Analytics fill:#14B8A6,stroke:#0D9488,color:#fff
 ```
 
 ---
@@ -199,7 +188,6 @@ Using Base62 (`[a-z]` = 26, `[A-Z]` = 26, `[0-9]` = 10 $\rightarrow 62$ characte
 Target **p99 Read Latency: $< 15\text{ ms}$** (excluding client-to-edge network transit).
 
 ```mermaid
-%%{init: {'theme': 'base', 'themeVariables': { 'primaryColor': '#0284C7', 'lineColor': '#475569'}}}%%
 gantt
     title Read Path Latency Budget (Cache Hit vs Cache Miss)
     dateFormat X
@@ -311,7 +299,6 @@ To prevent abuse (e.g., bots scraping short URLs, DDoS attacks, or spam link cre
 ### 5.1 Multi-Tier Scaling Architecture
 
 ```mermaid
-%%{init: {'theme': 'base', 'themeVariables': { 'primaryColor': '#2563EB', 'lineColor': '#64748B'}}}%%
 flowchart LR
     Users([🌍 Global Users]) --> DNS[🌐 GeoDNS / Anycast]
     
@@ -337,16 +324,6 @@ flowchart LR
     
     DB1 <==>|Active-Active\nCross-Region Replication| DB2
 
-    style Users fill:#0EA5E9,stroke:#0284C7,color:#fff
-    style DNS fill:#8B5CF6,stroke:#6D28D9,color:#fff
-    style LB1 fill:#F59E0B,stroke:#D97706,color:#fff
-    style LB2 fill:#F59E0B,stroke:#D97706,color:#fff
-    style App1 fill:#10B981,stroke:#059669,color:#fff
-    style App2 fill:#10B981,stroke:#059669,color:#fff
-    style Redis1 fill:#EF4444,stroke:#DC2626,color:#fff
-    style Redis2 fill:#EF4444,stroke:#DC2626,color:#fff
-    style DB1 fill:#1E293B,stroke:#0F172A,color:#fff
-    style DB2 fill:#1E293B,stroke:#0F172A,color:#fff
 ```
 
 ---
@@ -389,7 +366,6 @@ flowchart LR
 ### 6.1 Failure Modes & Mitigation Matrix
 
 ```mermaid
-%%{init: {'theme': 'base', 'themeVariables': { 'primaryColor': '#DC2626', 'lineColor': '#64748B'}}}%%
 flowchart TD
     Req([Incoming Read Request]) --> CB{Circuit Breaker\nRedis Health}
     
@@ -404,13 +380,6 @@ flowchart TD
     DB -->|Timeout / Failure| BackupDB[(Cross-Region\nReplica DB)]
     BackupDB --> Success
 
-    style Req fill:#0EA5E9,stroke:#0284C7,color:#fff
-    style CB fill:#F59E0B,stroke:#D97706,color:#fff
-    style Redis fill:#10B981,stroke:#059669,color:#fff
-    style Fallback fill:#EC4899,stroke:#DB2777,color:#fff
-    style DB fill:#3B82F6,stroke:#2563EB,color:#fff
-    style BackupDB fill:#8B5CF6,stroke:#6D28D9,color:#fff
-    style Success fill:#14B8A6,stroke:#0D9488,color:#fff
 ```
 
 ---

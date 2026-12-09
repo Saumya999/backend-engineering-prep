@@ -29,14 +29,13 @@ For a **Twitter-like Home Timeline (Feed)**, the core challenge is **asymmetric 
 ### High-Level Architecture Diagram
 
 ```mermaid
-%%{init: {'theme': 'base', 'themeVariables': { 'background': '#FFFFFF', 'primaryColor': '#E3F2FD', 'primaryTextColor': '#0D47A1', 'primaryBorderColor': '#64B5F6', 'secondaryColor': '#E8F5E9', 'secondaryTextColor': '#1B5E20', 'secondaryBorderColor': '#81C784', 'tertiaryColor': '#FFF3E0', 'tertiaryTextColor': '#E65100', 'tertiaryBorderColor': '#FFB74D', 'lineColor': '#546E7A', 'textColor': '#263238'}}}%%
 flowchart TB
-    classDef client fill:#E3F2FD,stroke:#42A5F5,stroke-width:2px,color:#0D47A1
-    classDef edge fill:#E0F7FA,stroke:#26C6DA,stroke-width:2px,color:#006064
-    classDef compute fill:#E8F5E9,stroke:#66BB6A,stroke-width:2px,color:#1B5E20
-    classDef broker fill:#FFF3E0,stroke:#FFA726,stroke-width:2px,color:#E65100
-    classDef storage fill:#F3E5F5,stroke:#AB47BC,stroke-width:2px,color:#4A148C
-    classDef cache fill:#FCE4EC,stroke:#EC407A,stroke-width:2px,color:#880E4F
+    classDef client stroke-width:2px
+    classDef edge stroke-width:2px
+    classDef compute stroke-width:2px
+    classDef broker stroke-width:2px
+    classDef storage stroke-width:2px
+    classDef cache stroke-width:2px
 
     Client["Mobile / Web Client"]:::client
     CDN["CDN (Media & Static Assets)"]:::edge
@@ -177,13 +176,12 @@ Rate limiting protects downstream databases, caches, and fan-out pipelines from 
 ### Rate Limiting & Request Flow Diagram
 
 ```mermaid
-%%{init: {'theme': 'base', 'themeVariables': { 'background': '#FFFFFF', 'primaryColor': '#E3F2FD', 'primaryTextColor': '#0D47A1', 'primaryBorderColor': '#64B5F6', 'secondaryColor': '#E8F5E9', 'secondaryTextColor': '#1B5E20', 'secondaryBorderColor': '#81C784', 'tertiaryColor': '#FFF3E0', 'tertiaryTextColor': '#E65100', 'tertiaryBorderColor': '#FFB74D', 'lineColor': '#546E7A', 'textColor': '#263238'}}}%%
 flowchart LR
-    classDef client fill:#E3F2FD,stroke:#42A5F5,stroke-width:2px,color:#0D47A1
-    classDef gateway fill:#E0F7FA,stroke:#26C6DA,stroke-width:2px,color:#006064
-    classDef limiter fill:#FFF3E0,stroke:#FFA726,stroke-width:2px,color:#E65100
-    classDef reject fill:#FFEBEE,stroke:#EF5350,stroke-width:2px,color:#B71C1C
-    classDef service fill:#E8F5E9,stroke:#66BB6A,stroke-width:2px,color:#1B5E20
+    classDef client stroke-width:2px
+    classDef gateway stroke-width:2px
+    classDef limiter stroke-width:2px
+    classDef reject stroke-width:2px
+    classDef service stroke-width:2px
 
     Req["Incoming Request"]:::client
     GW["API Gateway"]:::gateway
@@ -266,13 +264,12 @@ Scaling a Twitter feed from thousands to millions of requests per second require
 ### Scaling & Hybrid Fan-out Diagram
 
 ```mermaid
-%%{init: {'theme': 'base', 'themeVariables': { 'background': '#FFFFFF', 'primaryColor': '#E3F2FD', 'primaryTextColor': '#0D47A1', 'primaryBorderColor': '#64B5F6', 'secondaryColor': '#E8F5E9', 'secondaryTextColor': '#1B5E20', 'secondaryBorderColor': '#81C784', 'tertiaryColor': '#FFF3E0', 'tertiaryTextColor': '#E65100', 'tertiaryBorderColor': '#FFB74D', 'lineColor': '#546E7A', 'textColor': '#263238'}}}%%
 flowchart TB
-    classDef author fill:#E3F2FD,stroke:#42A5F5,stroke-width:2px,color:#0D47A1
-    classDef router fill:#FFF3E0,stroke:#FFA726,stroke-width:2px,color:#E65100
-    classDef normal fill:#E8F5E9,stroke:#66BB6A,stroke-width:2px,color:#1B5E20
-    classDef celeb fill:#F3E5F5,stroke:#AB47BC,stroke-width:2px,color:#4A148C
-    classDef reader fill:#FCE4EC,stroke:#EC407A,stroke-width:2px,color:#880E4F
+    classDef author stroke-width:2px
+    classDef router stroke-width:2px
+    classDef normal stroke-width:2px
+    classDef celeb stroke-width:2px
+    classDef reader stroke-width:2px
 
     NewTweet["New Tweet Event (author_id, tweet_id)"]:::author
     Router{"Follower Count > Threshold?"}:::router
@@ -327,12 +324,11 @@ Resilience ensures the feed degrades gracefully under partial failures rather th
 ### Resilience & Graceful Degradation Diagram
 
 ```mermaid
-%%{init: {'theme': 'base', 'themeVariables': { 'background': '#FFFFFF', 'primaryColor': '#E3F2FD', 'primaryTextColor': '#0D47A1', 'primaryBorderColor': '#64B5F6', 'secondaryColor': '#E8F5E9', 'secondaryTextColor': '#1B5E20', 'secondaryBorderColor': '#81C784', 'tertiaryColor': '#FFF3E0', 'tertiaryTextColor': '#E65100', 'tertiaryBorderColor': '#FFB74D', 'lineColor': '#546E7A', 'textColor': '#263238'}}}%%
 flowchart LR
-    classDef svc fill:#E3F2FD,stroke:#42A5F5,stroke-width:2px,color:#0D47A1
-    classDef cb fill:#FFF3E0,stroke:#FFA726,stroke-width:2px,color:#E65100
-    classDef ok fill:#E8F5E9,stroke:#66BB6A,stroke-width:2px,color:#1B5E20
-    classDef fallback fill:#F3E5F5,stroke:#AB47BC,stroke-width:2px,color:#4A148C
+    classDef svc stroke-width:2px
+    classDef cb stroke-width:2px
+    classDef ok stroke-width:2px
+    classDef fallback stroke-width:2px
 
     Feed["Feed Service"]:::svc
     CB1{"Circuit Breaker: Timeline Cache"}:::cb

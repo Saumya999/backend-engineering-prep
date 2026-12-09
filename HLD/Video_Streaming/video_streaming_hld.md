@@ -7,7 +7,6 @@ Designing a global video streaming platform requires decoupling the **Control Pl
 ### Core Architecture Diagram
 
 ```mermaid
-%%{init: {'theme': 'base', 'themeVariables': { 'background': '#ffffff', 'primaryColor': '#dbeafe', 'primaryTextColor': '#1e3a8a', 'primaryBorderColor': '#3b82f6', 'lineColor': '#334155', 'secondaryColor': '#fae8ff', 'tertiaryColor': '#dcfce7'}}}%%
 flowchart TD
     subgraph Client_Layer ["Client Layer (Web, Mobile, Smart TV)"]
         C1[Video Player - Adaptive Bitrate]
@@ -56,29 +55,12 @@ flowchart TD
     Transcode --> ProcessedStore
     ProcessedStore -.->|Origin Pull / Push| CDN
 
-    style Client_Layer fill:#f1f5f9,stroke:#64748b,stroke-width:2px,color:#0f172a
-    style Edge_Network fill:#ccfbf1,stroke:#0d9488,stroke-width:2px,color:#134e4a
-    style Control_Plane fill:#ede9fe,stroke:#7c3aed,stroke-width:2px,color:#4c1d95
-    style Data_Plane fill:#ffedd5,stroke:#ea580c,stroke-width:2px,color:#7c2d12
-    style Databases fill:#dcfce7,stroke:#16a34a,stroke-width:2px,color:#14532d
+    style Client_Layer stroke-width:2px
+    style Edge_Network stroke-width:2px
+    style Control_Plane stroke-width:2px
+    style Data_Plane stroke-width:2px
+    style Databases stroke-width:2px
 
-    style C1 fill:#ffffff,stroke:#3b82f6,color:#1e3a8a
-    style C2 fill:#ffffff,stroke:#3b82f6,color:#1e3a8a
-    style CDN fill:#ffffff,stroke:#0d9488,color:#115e59
-    style APIGW fill:#ffffff,stroke:#0d9488,color:#115e59
-    style Auth fill:#ffffff,stroke:#7c3aed,color:#4c1d95
-    style Meta fill:#ffffff,stroke:#7c3aed,color:#4c1d95
-    style Search fill:#ffffff,stroke:#7c3aed,color:#4c1d95
-    style Rec fill:#ffffff,stroke:#7c3aed,color:#4c1d95
-    style Upload fill:#ffffff,stroke:#ea580c,color:#7c2d12
-    style RawStore fill:#ffffff,stroke:#ea580c,color:#7c2d12
-    style Queue fill:#ffffff,stroke:#ea580c,color:#7c2d12
-    style Transcode fill:#ffffff,stroke:#ea580c,color:#7c2d12
-    style ProcessedStore fill:#ffffff,stroke:#ea580c,color:#7c2d12
-    style SQL fill:#ffffff,stroke:#16a34a,color:#14532d
-    style NoSQL fill:#ffffff,stroke:#16a34a,color:#14532d
-    style Elastic fill:#ffffff,stroke:#16a34a,color:#14532d
-    style Cache fill:#ffffff,stroke:#16a34a,color:#14532d
 ```
 
 ### Key Architectural Decisions & Trade-offs
@@ -177,7 +159,6 @@ Let us size a platform at the scale of **Netflix / YouTube** (focusing on global
 ### Rate Limiting & Throttling Architecture
 
 ```mermaid
-%%{init: {'theme': 'base', 'themeVariables': { 'background': '#ffffff', 'primaryColor': '#fef9c3', 'primaryTextColor': '#713f12', 'primaryBorderColor': '#eab308', 'lineColor': '#334155'}}}%%
 flowchart LR
     Client([Client Request]) --> EdgeRL[Edge WAF / IP Rate Limiter]
     EdgeRL -->|Allowed| GW[API Gateway]
@@ -190,15 +171,15 @@ flowchart LR
     TierCheck -->|Critical: Play / Billing| Queue[Priority Queue / Shed Non-Critical]
     TierCheck -->|Non-Critical: Reviews / Analytics| Reject2([Graceful Degradation / 429])
 
-    style Client fill:#f1f5f9,stroke:#64748b,stroke-width:2px,color:#0f172a
-    style EdgeRL fill:#ffe4e6,stroke:#e11d48,stroke-width:2px,color:#881337
-    style GW fill:#dbeafe,stroke:#2563eb,stroke-width:2px,color:#1e3a8a
-    style Reject1 fill:#fee2e2,stroke:#dc2626,stroke-width:2px,color:#7f1d1d
-    style RedisRL fill:#fae8ff,stroke:#c026d3,stroke-width:2px,color:#701a75
-    style Service fill:#dcfce7,stroke:#16a34a,stroke-width:2px,color:#14532d
-    style TierCheck fill:#fef3c7,stroke:#d97706,stroke-width:2px,color:#78350f
-    style Queue fill:#ccfbf1,stroke:#0d9488,stroke-width:2px,color:#115e59
-    style Reject2 fill:#fee2e2,stroke:#dc2626,stroke-width:2px,color:#7f1d1d
+    style Client stroke-width:2px
+    style EdgeRL stroke-width:2px
+    style GW stroke-width:2px
+    style Reject1 stroke-width:2px
+    style RedisRL stroke-width:2px
+    style Service stroke-width:2px
+    style TierCheck stroke-width:2px
+    style Queue stroke-width:2px
+    style Reject2 stroke-width:2px
 ```
 
 * **Algorithms Used:**
@@ -221,7 +202,6 @@ flowchart LR
 No single database can efficiently store petabytes of binary video, billions of watch-history events, strict financial transactions, and sub-millisecond session states. We use **Polyglot Persistence**:
 
 ```mermaid
-%%{init: {'theme': 'base', 'themeVariables': { 'background': '#ffffff', 'primaryColor': '#e0e7ff', 'primaryTextColor': '#1e1b4b', 'primaryBorderColor': '#4f46e5', 'lineColor': '#334155'}}}%%
 flowchart TD
     App[Microservices Layer]
     
@@ -232,13 +212,13 @@ flowchart TD
     App -->|Full-Text Search / Autocomplete| Search[(Elasticsearch / OpenSearch)]
     App -->|Clickstream / Playback Telemetry| OLAP[(ClickHouse / Apache Pinot)]
 
-    style App fill:#f1f5f9,stroke:#475569,stroke-width:2px,color:#0f172a
-    style RDBMS fill:#dbeafe,stroke:#2563eb,stroke-width:2px,color:#1e3a8a
-    style NoSQL fill:#ede9fe,stroke:#7c3aed,stroke-width:2px,color:#4c1d95
-    style Obj fill:#ffedd5,stroke:#ea580c,stroke-width:2px,color:#7c2d12
-    style Cache fill:#ffe4e6,stroke:#e11d48,stroke-width:2px,color:#881337
-    style Search fill:#ccfbf1,stroke:#0d9488,stroke-width:2px,color:#115e59
-    style OLAP fill:#dcfce7,stroke:#16a34a,stroke-width:2px,color:#14532d
+    style App stroke-width:2px
+    style RDBMS stroke-width:2px
+    style NoSQL stroke-width:2px
+    style Obj stroke-width:2px
+    style Cache stroke-width:2px
+    style Search stroke-width:2px
+    style OLAP stroke-width:2px
 ```
 
 ### Detailed Justification Matrix
@@ -302,7 +282,6 @@ At massive scale, hardware failures, regional cloud outages, and third-party CDN
 ### Fault Tolerance & Failover Flow
 
 ```mermaid
-%%{init: {'theme': 'base', 'themeVariables': { 'background': '#ffffff', 'primaryColor': '#fce7f3', 'primaryTextColor': '#831843', 'primaryBorderColor': '#db2777', 'lineColor': '#334155'}}}%%
 flowchart TD
     User([User Presses Play]) --> APIGW[API Gateway]
     APIGW --> Playback[Playback Service]
@@ -316,16 +295,16 @@ flowchart TD
     PrimaryCDN -->|Packet Loss / 5xx| PlayerSwitch[Client Player ABR Controller]
     PlayerSwitch -->|Auto-Switch on Next Chunk| BackupCDN[Secondary / Backup CDN]
 
-    style User fill:#f1f5f9,stroke:#475569,stroke-width:2px,color:#0f172a
-    style APIGW fill:#dbeafe,stroke:#2563eb,stroke-width:2px,color:#1e3a8a
-    style Playback fill:#dcfce7,stroke:#16a34a,stroke-width:2px,color:#14532d
-    style RecSvc fill:#fef3c7,stroke:#d97706,stroke-width:2px,color:#78350f
-    style PersList fill:#e0e7ff,stroke:#4f46e5,stroke-width:2px,color:#1e1b4b
-    style FallbackCache fill:#fae8ff,stroke:#c026d3,stroke-width:2px,color:#701a75
-    style Manifest fill:#ffedd5,stroke:#ea580c,stroke-width:2px,color:#7c2d12
-    style PrimaryCDN fill:#ffe4e6,stroke:#e11d48,stroke-width:2px,color:#881337
-    style PlayerSwitch fill:#fef9c3,stroke:#eab308,stroke-width:2px,color:#713f12
-    style BackupCDN fill:#ccfbf1,stroke:#0d9488,stroke-width:2px,color:#115e59
+    style User stroke-width:2px
+    style APIGW stroke-width:2px
+    style Playback stroke-width:2px
+    style RecSvc stroke-width:2px
+    style PersList stroke-width:2px
+    style FallbackCache stroke-width:2px
+    style Manifest stroke-width:2px
+    style PrimaryCDN stroke-width:2px
+    style PlayerSwitch stroke-width:2px
+    style BackupCDN stroke-width:2px
 ```
 
 ### Key Resiliency Patterns

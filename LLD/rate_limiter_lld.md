@@ -49,7 +49,6 @@ A **Rate Limiter** controls the rate of traffic sent or received by a network in
 ### 4.1 Class Diagram (Colorful Mermaid)
 
 ```mermaid
-%%{init: {'theme': 'base', 'themeVariables': { 'primaryColor': '#1e293b', 'primaryTextColor': '#f8fafc', 'primaryBorderColor': '#38bdf8', 'lineColor': '#94a3b8', 'secondaryColor': '#0f172a', 'tertiaryColor': '#334155'}}}%%
 classDiagram
     direction TB
 
@@ -115,13 +114,13 @@ classDiagram
     RateLimitRule --> AlgorithmType : configured with
     RateLimiterFactory ..> AlgorithmType : switches on
 
-    style RateLimiterService fill:#0284c7,stroke:#bae6fd,stroke-width:2px,color:#fff
-    style RateLimitingStrategy fill:#0d9488,stroke:#99f6e4,stroke-width:2px,color:#fff
-    style TokenBucketStrategy fill:#059669,stroke:#a7f3d0,stroke-width:2px,color:#fff
-    style SlidingWindowLogStrategy fill:#059669,stroke:#a7f3d0,stroke-width:2px,color:#fff
-    style RateLimitRule fill:#7c3aed,stroke:#ddd6fe,stroke-width:2px,color:#fff
-    style RateLimitResponse fill:#db2777,stroke:#fbcfe8,stroke-width:2px,color:#fff
-    style RateLimiterFactory fill:#d97706,stroke:#fde68a,stroke-width:2px,color:#fff
+    style RateLimiterService stroke-width:2px
+    style RateLimitingStrategy stroke-width:2px
+    style TokenBucketStrategy stroke-width:2px
+    style SlidingWindowLogStrategy stroke-width:2px
+    style RateLimitRule stroke-width:2px
+    style RateLimitResponse stroke-width:2px
+    style RateLimiterFactory stroke-width:2px
 ```
 
 ---
@@ -129,7 +128,6 @@ classDiagram
 ### 4.2 Request Execution Sequence Diagram
 
 ```mermaid
-%%{init: {'theme': 'base', 'themeVariables': { 'actorBkg': '#0284c7', 'actorTextColor': '#ffffff', 'signalColor': '#38bdf8', 'signalTextColor': '#e2e8f0', 'noteBkgColor': '#334155', 'noteTextColor': '#f8fafc'}}}%%
 sequenceDiagram
     autonumber
     actor Client
@@ -170,7 +168,6 @@ sequenceDiagram
 While active counters live in high-speed memory (or Redis), persistent configuration rules, client tiers, and rate-limit violation audit logs are stored in a relational database.
 
 ```mermaid
-%%{init: {'theme': 'base', 'themeVariables': { 'primaryColor': '#1e1b4b', 'primaryTextColor': '#f8fafc', 'primaryBorderColor': '#818cf8', 'lineColor': '#a5b4fc'}}}%%
 erDiagram
     CLIENT_TIERS ||--o{ CLIENTS : "assigned to"
     CLIENT_TIERS ||--o{ RATE_LIMIT_RULES : "defines limits for"

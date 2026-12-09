@@ -27,11 +27,10 @@ A **Circuit Breaker** acts as a fault-tolerant proxy that monitors calls to a do
 ### 2.1 Colorful State Transition Diagram
 
 ```mermaid
-%%{init: {'theme': 'base', 'themeVariables': { 'primaryColor': '#2b2d42', 'edgeLabelBackground':'#edf2f4', 'tertiaryColor': '#8d99ae'}}}%%
 stateDiagram-v2
-    classDef closedState fill:#2ecc71,stroke:#27ae60,stroke-width:3px,color:#fff,font-weight:bold
-    classDef openState fill:#e74c3c,stroke:#c0392b,stroke-width:3px,color:#fff,font-weight:bold
-    classDef halfOpenState fill:#f39c12,stroke:#d35400,stroke-width:3px,color:#fff,font-weight:bold
+    classDef closedState stroke-width:3px, font-weight:bold
+    classDef openState stroke-width:3px, font-weight:bold
+    classDef halfOpenState stroke-width:3px, font-weight:bold
 
     [*] --> CLOSED
     CLOSED --> OPEN : Failure rate >= Threshold
@@ -47,7 +46,6 @@ stateDiagram-v2
 ### 2.2 Colorful Class Diagram
 
 ```mermaid
-%%{init: {'theme': 'base', 'themeVariables': { 'primaryColor': '#3498db', 'primaryTextColor': '#fff', 'primaryBorderColor': '#2980b9', 'lineColor': '#34495e', 'secondaryColor': '#9b59b6', 'tertiaryColor': '#1abc9c'}}}%%
 classDiagram
     class CircuitBreaker {
         <<interface>>
@@ -161,15 +159,6 @@ classDiagram
     SlidingWindow <|.. TimeBasedSlidingWindow
     CircuitBreakerRegistry o-- CircuitBreaker : caches instances
 
-    style CircuitBreaker fill:#2980b9,stroke:#1f618d,color:#fff
-    style DefaultCircuitBreaker fill:#3498db,stroke:#2980b9,color:#fff
-    style StateHandler fill:#8e44ad,stroke:#6c3483,color:#fff
-    style ClosedState fill:#27ae60,stroke:#1e8449,color:#fff
-    style OpenState fill:#c0392b,stroke:#922b21,color:#fff
-    style HalfOpenState fill:#d35400,stroke:#a04000,color:#fff
-    style SlidingWindow fill:#16a085,stroke:#117864,color:#fff
-    style CircuitBreakerConfig fill:#2c3e50,stroke:#1a252f,color:#fff
-    style CircuitBreakerRegistry fill:#34495e,stroke:#2c3e50,color:#fff
 ```
 
 ### 2.3 Colorful Database / Persistence & Audit ERD Diagram
@@ -177,7 +166,6 @@ classDiagram
 While an in-memory Circuit Breaker operates with nanosecond latency, enterprise systems often persist **Circuit Breaker configurations** centrally (for dynamic updates without redeployment) and store **State Transition Audit Logs** for post-incident root cause analysis.
 
 ```mermaid
-%%{init: {'theme': 'base', 'themeVariables': { 'primaryColor': '#1abc9c', 'edgeLabelBackground':'#ecf0f1'}}}%%
 erDiagram
     CIRCUIT_BREAKER_CONFIG ||--o{ CIRCUIT_BREAKER_INSTANCE : "configures"
     CIRCUIT_BREAKER_INSTANCE ||--o{ STATE_TRANSITION_AUDIT : "emits"
